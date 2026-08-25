@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Legion of Villainy</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦹</text></svg>">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/title.css">
+<link rel="stylesheet" href="css/villainselect.css">
+<link rel="stylesheet" href="css/propertyselect.css">
+<link rel="stylesheet" href="css/livinglair.css">
+<link rel="stylesheet" href="css/livinglair-advanced.css">
+<link rel="stylesheet" href="css/citymap.css">
+<link rel="stylesheet" href="css/newspaper.css">
+<link rel="stylesheet" href="css/missionplanning.css">
+<link rel="stylesheet" href="css/deployment.css">
+<link rel="stylesheet" href="css/narrative.css">
+<link rel="stylesheet" href="css/narrative-advanced.css">
+<link rel="stylesheet" href="css/cityresponse.css">
+  <link rel="stylesheet" href="css/facilitypanel.css">
+  <link rel="stylesheet" href="css/operations.css">
+<link rel="stylesheet" href="css/mission.css">
+<link rel="stylesheet" href="css/intelscreen.css">
+<link rel="stylesheet" href="css/legionteam.css">
+<link rel="stylesheet" href="css/recruitment-depth.css">
+<link rel="stylesheet" href="css/minionmanagement.css">
+<link rel="stylesheet" href="css/overview.css">
+<link rel="stylesheet" href="css/operations.css">
+<link rel="stylesheet" href="css/team.css">
+<link rel="stylesheet" href="css/intel.css">
+<link rel="stylesheet" href="css/lair.css">
+<link rel="stylesheet" href="css/result.css">
+<link rel="stylesheet" href="css/research.css">
+<link rel="stylesheet" href="css/chronicle.css">
+<link rel="stylesheet" href="css/combat.css">
+</head>
+<body>
+<div id="app"></div>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     CANONICAL PORT MERCY DATA/ENGINE/SCREENS — see docs/villain-manager-game-bible.docx
+     ═══════════════════════════════════════════════════════════════════ -->
+<script src="data/supervillains.js"></script>
+<script src="data/villains_roster.js"></script>
+<script src="data/henchman_archetypes.js"></script>
+<script src="data/minion_pool.js"></script>
+<script src="data/properties.js"></script>
+<script src="data/lair_facilities.js"></script>
+<script src="data/lair_themes.js"></script>
+<script src="data/lair_room_blueprints.js"></script>
+<script src="data/lair_room_art.js"></script>
+<script src="data/mission_prop_art.js"></script>
+<script src="data/raid_attackers.js"></script>
+<script src="data/mission_locations.js"></script>
+<script src="data/mission_tactics.js"></script>
+<script src="data/newspaper.js"></script>
+<script src="data/master_plans.js"></script>
+<script src="data/heroes_v2.js"></script>
+<script src="data/hero_strategy.js"></script>
+<script src="data/hero_depth.js"></script>
+<script src="data/hero_canvas_art.js"></script>
+<script src="data/supervillain_canvas_art.js"></script>
+<script src="data/villain_canvas_art.js"></script>
+<script src="data/dialogue_templates.js"></script>
+<script src="data/rival_factions.js"></script>
+<script src="data/vehicles.js"></script>
+<script src="data/power_definitions.js"></script>
+<script src="data/character_powers.js"></script>
+<script src="data/team_capabilities.js"></script>
+<script src="data/team_management.js"></script>
+<script src="data/tactical_pause.js"></script>
+<script src="data/city_strategy.js"></script>
+
+<script src="js/engine/SchemaVersion.js"></script>
+<script src="js/engine/LairGeometry.js"></script>
+<script src="js/engine/LegionState.js"></script>
+<script src="js/engine/PortMercySave.js"></script>
+<script src="js/engine/NarrativeEngine.js"></script>
+<script src="js/engine/NewspaperEngine.js"></script>
+<script src="js/engine/FacilityManager.js"></script>
+<script src="js/engine/MinionEngine.js"></script>
+<script src="js/engine/AttentionEngine.js"></script>
+<script src="js/engine/CaptiveEngine.js"></script>
+<script src="js/engine/RivalEngine.js"></script>
+<script src="js/engine/VehicleEngine.js"></script>
+<script src="js/engine/PowerSystem.js"></script>
+<script src="js/engine/TeamManagementEngine.js"></script>
+<script src="js/engine/CityStrategyEngine.js"></script>
+<script src="js/engine/HeroStrategyEngine.js"></script>
+<script src="js/engine/CityResponseEngine.js"></script>
+<script src="js/engine/CapabilityEngine.js"></script>
+<script src="js/engine/TacticalPauseSettings.js"></script>
+<script src="js/engine/CommandDecisionEngine.js"></script>
+<script src="js/engine/RaidEngine.js"></script>
+<script src="js/engine/RelationshipEngine.js"></script>
+<script src="js/engine/MissionEngine.js"></script>
+
+<script src="js/ui/HeroCanvasArt.js"></script>
+<script src="js/ui/SupervillainCanvasArt.js"></script>
+<script src="js/ui/VillainCanvasArt.js"></script>
+<script src="js/ui/HeroArrivalPresentation.js"></script>
+<script src="js/ui/LairRoomArt.js"></script>
+<script src="js/ui/MissionPropArt.js"></script>
+<script src="js/ui/CanvasArt.js"></script>
+<script src="js/ui/LairThemeArt.js"></script>
+<script src="js/ui/FacilityPanel.js"></script>
+
+<script src="js/screens/TitleScreen.js"></script>
+<script src="js/screens/SupervillainSelectScreen.js"></script>
+<script src="js/screens/PropertySelectScreen.js"></script>
+<script src="js/screens/MasterPlanScreen.js"></script>
+<script src="js/screens/CityResponseScreen.js"></script>
+<script src="js/screens/LivingLairScreen.js"></script>
+<script src="js/screens/CityMapScreen.js"></script>
+<script src="js/screens/NewspaperScreen.js"></script>
+<script src="js/screens/MissionPlanningScreen.js"></script>
+<script src="js/screens/MissionDeploymentScreen.js"></script>
+<script src="js/screens/MissionScreen.js"></script>
+<script src="js/screens/HeroIntelScreen.js"></script>
+<script src="js/screens/LegionTeamScreen.js"></script>
+<script src="js/screens/MinionManagementScreen.js"></script>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     LEGACY (pre-rebuild) DATA/ENGINE/SCREENS — quarantined. Nothing in the
+     canonical flow above links into these; they are kept loaded only
+     because remaining legacy files still reference their globals, and as
+     a source to harvest data/assets/formulas from during later milestones
+     (bible Section 29/30). Do not add new routes into this block.
+     ═══════════════════════════════════════════════════════════════════ -->
+<script src="data/villains.js"></script>
+<script src="data/henchmen.js"></script>
+<script src="data/heroes.js"></script>
+<script src="data/districts.js"></script>
+<script src="data/city_npcs.js"></script>
+<script src="data/operations.js"></script>
+<script src="data/rooms.js"></script>
+<script src="data/research.js"></script>
+<script src="data/villain_stories/permafrost.js"></script>
+<script src="data/villain_stories/mayhem.js"></script>
+<script src="data/villain_stories/gizmatic.js"></script>
+<script src="data/villain_stories/pulsewave.js"></script>
+<script src="data/villain_stories/silhouette.js"></script>
+<script src="data/villain_stories/henchman_moments.js"></script>
+
+<script src="js/engine/GameState.js"></script>
+<script src="js/engine/GameEngine.js"></script>
+<script src="js/engine/CombatEngine.js"></script>
+<script src="js/engine/SaveSystem.js"></script>
+
+<script src="js/screens/VillainSelectScreen.js"></script>
+<script src="js/screens/OverviewScreen.js"></script>
+<script src="js/screens/OperationsScreen.js"></script>
+<script src="js/screens/TeamScreen.js"></script>
+<script src="js/screens/IntelScreen.js"></script>
+<script src="js/screens/ChronicleScreen.js"></script>
+<script src="js/screens/ResearchScreen.js"></script>
+<script src="js/screens/LairScreen.js"></script>
+<script src="js/screens/LairDefenseScreen.js"></script>
+<script src="js/screens/ResultScreen.js"></script>
+<script src="js/screens/CombatScreen.js"></script>
+
+<script src="js/ui/SoundSystem.js"></script>
+<script src="js/ui/UI.js"></script>
+
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    // Procedural audio (no asset files needed) — was only ever wired up by
+    // the legacy VillainSelectScreen, which the canonical flow never
+    // reaches, so every SoundSystem call in the new screens was silent.
+    if (typeof SoundSystem !== 'undefined') SoundSystem.init();
+    // Always show title screen first — no more jumping straight into a save
+    document.getElementById('app').innerHTML = '<div id="title-screen"></div>';
+    TitleScreen.show();
+  });
+</script>
+</body>
+</html>

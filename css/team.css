@@ -1,0 +1,243 @@
+/* ── LAYOUT ──────────────────────────────────────────────── */
+.team-v3-layout { display:grid; grid-template-columns:280px 1fr 320px; height:calc(100vh - 52px); overflow:hidden; }
+.team-v3-left   { border-right:1px solid rgba(255,255,255,0.07); display:flex; flex-direction:column; background:rgba(0,0,0,0.2); overflow:hidden; }
+.team-v3-centre { overflow-y:auto; background:rgba(5,3,8,0.5); }
+.team-v3-right  { border-left:1px solid rgba(255,255,255,0.07); display:flex; flex-direction:column; background:rgba(0,0,0,0.3); }
+
+.team-v3-board-title { font-family:'Bangers',cursive; font-size:11px; letter-spacing:4px; padding:10px 12px 4px;
+                       border-bottom:1px solid rgba(255,255,255,0.06); flex-shrink:0; }
+.team-roster-board   { flex:1; overflow-y:auto; padding:8px; display:flex; flex-direction:column; gap:6px; }
+.team-board-empty    { font-family:'Special Elite',cursive; font-size:11px; color:rgba(255,255,255,0.3);
+                       padding:20px; text-align:center; line-height:1.8; }
+
+/* ── ROSTER CARDS ────────────────────────────────────────── */
+.team-board-card { display:flex; gap:8px; align-items:flex-start; padding:8px; border:1px solid;
+                   cursor:pointer; background:rgba(255,255,255,0.02); transition:all 0.15s; }
+.team-board-card:hover  { background:rgba(255,255,255,0.05); }
+.team-board-card.selected { background:rgba(255,255,255,0.07); }
+.team-bc-portrait-wrap { position:relative; flex-shrink:0; }
+.team-bc-portrait { width:48px; height:56px; object-fit:cover; object-position:top; display:block; }
+.team-bc-tier     { position:absolute; bottom:0; left:0; font-family:'Bangers',cursive; font-size:8px;
+                    padding:0 3px; color:#000; }
+.team-bc-mood     { position:absolute; top:0; right:0; width:8px; height:8px; border-radius:50%; border:1px solid rgba(0,0,0,0.5); }
+.team-bc-info     { flex:1; min-width:0; }
+.team-bc-name     { font-family:'Bangers',cursive; font-size:13px; letter-spacing:1px; line-height:1; }
+.team-bc-power    { font-family:'Bangers',cursive; font-size:8px; letter-spacing:1px; color:rgba(255,255,255,0.3); margin:1px 0; }
+.team-bc-status   { font-family:'Special Elite',cursive; font-size:9px; color:rgba(255,255,255,0.5); }
+.team-bc-loyalty  { font-family:'Bangers',cursive; font-size:8px; letter-spacing:1px; }
+.team-bc-spec     { font-family:'Bangers',cursive; font-size:8px; letter-spacing:1px; margin-top:1px; }
+.team-bc-order    { font-family:'Special Elite',cursive; font-size:8px; color:rgba(255,255,255,0.35); }
+.team-bc-bars     { display:flex; flex-direction:column; gap:3px; width:40px; flex-shrink:0; padding-top:4px; }
+.team-bc-bar      { height:3px; background:rgba(255,255,255,0.08); border-radius:2px; overflow:hidden; }
+.team-bc-bar-fill { height:100%; border-radius:2px; }
+.team-bc-form     { display:flex; gap:1px; flex-wrap:wrap; margin-top:2px; }
+
+/* ── RECRUIT STRIP ───────────────────────────────────────── */
+.team-recruit-strip  { border-top:1px solid rgba(255,255,255,0.07); padding:8px; flex-shrink:0; }
+.team-recruit-label  { font-family:'Bangers',cursive; font-size:8px; letter-spacing:2px; color:rgba(255,255,255,0.3); margin-bottom:5px; }
+.team-recruit-row    { display:flex; gap:5px; flex-wrap:wrap; }
+.team-recruit-mini   { display:flex; flex-direction:column; align-items:center; gap:2px; cursor:pointer;
+                       padding:4px; border:1px solid rgba(255,255,255,0.08); transition:all 0.12s; min-width:60px; }
+.team-recruit-mini:hover.ok { background:rgba(255,255,255,0.06); }
+.team-recruit-mini.done { opacity:0.5; }
+.team-recruit-mini.locked { opacity:0.35; cursor:not-allowed; }
+.team-recruit-mini-img  { width:36px; height:42px; object-fit:cover; object-position:top; }
+.team-recruit-mini-name { font-family:'Bangers',cursive; font-size:9px; letter-spacing:1px; text-align:center; }
+.team-recruit-mini-cost { font-family:'Bangers',cursive; font-size:8px; letter-spacing:1px;
+                          color:rgba(255,255,255,0.4); text-align:center; }
+.team-recruit-empty { font-family:'Special Elite',cursive; font-size:10px; color:rgba(255,255,255,0.3); text-align:center; padding:8px; }
+
+/* ── DOSSIER ─────────────────────────────────────────────── */
+.team-dossier { padding:16px; display:flex; flex-direction:column; gap:12px; }
+.team-centre-empty { display:flex; flex-direction:column; align-items:center; justify-content:center;
+                     height:100%; text-align:center; padding:40px; }
+.team-dossier-header { display:flex; gap:14px; padding-bottom:14px; border-bottom:2px solid; align-items:flex-start; }
+.team-dossier-portrait { width:100px; height:120px; object-fit:cover; object-position:top; flex-shrink:0; }
+.team-dossier-name    { font-family:'Bangers',cursive; font-size:26px; letter-spacing:3px; line-height:1; }
+.team-dossier-epithet { font-family:'Special Elite',cursive; font-size:11px; color:rgba(255,255,255,0.5); margin:2px 0; }
+.team-dossier-power-class { font-family:'Bangers',cursive; font-size:10px; letter-spacing:3px; color:rgba(255,255,255,0.3); }
+.team-dossier-threat  { font-family:'Bangers',cursive; font-size:9px; letter-spacing:2px; color:rgba(255,255,255,0.4); margin-top:4px; }
+.team-spec-badge      { font-family:'Bangers',cursive; font-size:10px; letter-spacing:2px; padding:2px 8px;
+                        border:1px solid currentColor; display:inline-block; margin-top:4px; }
+.team-scar-badge      { font-family:'Bangers',cursive; font-size:9px; letter-spacing:1px; }
+.team-dossier-section { font-family:'Bangers',cursive; font-size:9px; letter-spacing:3px;
+                        color:rgba(255,255,255,0.25); border-bottom:1px solid rgba(255,255,255,0.06); padding-bottom:4px; }
+
+/* ── POWER PROFILE ───────────────────────────────────────── */
+.team-power-summary { font-family:'Special Elite',cursive; font-size:12px; color:rgba(255,255,255,0.75); line-height:1.7; }
+.team-power-atmax   { font-family:'Special Elite',cursive; font-size:11px; color:rgba(255,255,255,0.45); line-height:1.6;
+                      border-left:2px solid rgba(255,255,255,0.1); padding-left:10px; font-style:italic; }
+
+/* ── SPECIALIST ABILITY ──────────────────────────────────── */
+.team-spec-ability { display:flex; align-items:flex-start; gap:10px; padding:10px 12px; border:1px solid; transition:all 0.2s; }
+.team-spec-ability.ready { background:rgba(255,255,255,0.04); }
+.team-sa-icon { font-size:24px; flex-shrink:0; }
+.team-sa-name { font-family:'Bangers',cursive; font-size:15px; letter-spacing:2px; }
+.team-sa-desc { font-family:'Special Elite',cursive; font-size:10px; color:rgba(255,255,255,0.5); line-height:1.5; margin-top:3px; }
+.team-sa-cooldown { font-family:'Bangers',cursive; font-size:9px; letter-spacing:1px; color:rgba(255,255,255,0.3); margin-top:4px; }
+.team-sa-use-btn { font-family:'Bangers',cursive; font-size:12px; letter-spacing:2px; padding:8px 16px;
+                   border:2px solid; background:transparent; cursor:pointer; flex-shrink:0; transition:all 0.15s; margin-left:auto; }
+.team-sa-use-btn:hover { background:rgba(255,255,255,0.1); }
+
+/* ── ATTRIBUTES ──────────────────────────────────────────── */
+.team-attrs { display:flex; flex-direction:column; gap:5px; }
+.team-attr-row { display:flex; align-items:center; gap:8px; }
+.team-attr-label { font-family:'Bangers',cursive; font-size:8px; letter-spacing:1px; color:rgba(255,255,255,0.35); width:72px; flex-shrink:0; }
+.team-attr-bar { flex:1; height:8px; background:rgba(255,255,255,0.06); border-radius:4px; overflow:hidden; display:flex; }
+.team-attr-base  { height:100%; border-radius:4px 0 0 4px; }
+.team-attr-bonus { height:100%; border-radius:0 4px 4px 0; }
+.team-attr-val { font-family:'Bangers',cursive; font-size:14px; width:36px; text-align:right; flex-shrink:0; }
+
+/* ── STATUS ──────────────────────────────────────────────── */
+.team-status-grid  { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.team-status-item  { display:flex; flex-direction:column; gap:4px; }
+.team-si-label     { font-family:'Bangers',cursive; font-size:8px; letter-spacing:2px; color:rgba(255,255,255,0.35); }
+.team-si-bar       { height:6px; background:rgba(255,255,255,0.08); border-radius:3px; overflow:hidden; }
+.team-si-val       { font-family:'Bangers',cursive; font-size:13px; }
+.team-loyalty-behaviour { padding:8px 10px; border:1px solid; display:flex; flex-direction:column; gap:3px; }
+.team-lb-tier { font-family:'Bangers',cursive; font-size:9px; letter-spacing:2px; }
+.team-lb-desc { font-family:'Special Elite',cursive; font-size:11px; color:rgba(255,255,255,0.6); line-height:1.5; font-style:italic; }
+
+/* ── POWER TREE ──────────────────────────────────────────── */
+.team-power-tree { display:flex; flex-direction:column; gap:12px; }
+.team-power-path { display:flex; flex-direction:column; gap:5px; }
+.team-pp-header  { display:flex; align-items:center; gap:6px; }
+.team-pp-icon    { font-size:16px; }
+.team-pp-name    { font-family:'Bangers',cursive; font-size:13px; letter-spacing:1px; }
+.team-pp-level   { font-family:'Bangers',cursive; font-size:10px; color:rgba(255,255,255,0.35); margin-left:auto; }
+.team-pp-nodes   { display:flex; gap:5px; }
+.team-pp-node    { flex:1; padding:6px 8px; border:1px solid; display:flex; flex-direction:column; gap:2px; }
+.team-pp-node.done   { background:rgba(255,255,255,0.04); }
+.team-pp-node.next   { background:rgba(255,255,255,0.02); }
+.team-pp-node.future { opacity:0.4; }
+.team-ppn-check  { font-size:12px; }
+.team-ppn-num    { font-family:'Bangers',cursive; font-size:11px; color:rgba(255,255,255,0.3); }
+.team-ppn-desc   { font-family:'Special Elite',cursive; font-size:9px; color:rgba(255,255,255,0.6); line-height:1.4; }
+.team-ppn-cost   { font-family:'Bangers',cursive; font-size:8px; letter-spacing:1px; color:#27a7d4; }
+.team-train-path-btn { font-family:'Bangers',cursive; font-size:10px; letter-spacing:1px; padding:5px 10px;
+                       border:none; cursor:pointer; margin-top:3px; align-self:flex-start; }
+.team-train-path-btn.ready   { background:#27a7d4; color:#000; }
+.team-train-path-btn.ready:hover { filter:brightness(1.2); }
+.team-train-path-btn.disabled { background:rgba(255,255,255,0.08); color:rgba(255,255,255,0.3); cursor:not-allowed; }
+.team-pp-mastered { font-family:'Bangers',cursive; font-size:10px; letter-spacing:2px; margin-top:3px; }
+.team-dossier-form { display:flex; gap:3px; flex-wrap:wrap; }
+.team-dossier-actions { display:flex; justify-content:flex-end; margin-top:4px; }
+.team-dismiss-btn { font-family:'Bangers',cursive; font-size:10px; letter-spacing:2px; padding:6px 14px;
+                    border:1px solid rgba(212,23,26,0.3); background:transparent; color:rgba(212,23,26,0.6);
+                    cursor:pointer; }
+.team-dismiss-btn:hover { border-color:#d4171a; color:#d4171a; }
+
+/* ── RIGHT PANEL ─────────────────────────────────────────── */
+.team-right-tabs { display:flex; border-bottom:1px solid rgba(255,255,255,0.07); flex-shrink:0; }
+.team-rtab { font-family:'Bangers',cursive; font-size:10px; letter-spacing:1px; padding:8px 10px;
+             cursor:pointer; color:rgba(255,255,255,0.35); border-bottom:2px solid transparent;
+             margin-bottom:-1px; transition:all 0.15s; flex:1; text-align:center; }
+.team-rtab:hover { color:rgba(255,255,255,0.6); }
+.team-rtab.active { color:#fff; border-bottom-color:#fff; }
+.team-right-content { flex:1; overflow-y:auto; }
+.team-badge { background:#d4171a; color:#fff; font-size:9px; padding:1px 5px; border-radius:8px; }
+.team-comms-section { font-family:'Bangers',cursive; font-size:9px; letter-spacing:3px;
+                      color:rgba(255,255,255,0.25); padding:10px 12px 4px;
+                      border-bottom:1px solid rgba(255,255,255,0.05); }
+.team-tab-empty { font-family:'Special Elite',cursive; font-size:11px; color:rgba(255,255,255,0.3);
+                  padding:20px; text-align:center; }
+
+/* ── COMMS ───────────────────────────────────────────────── */
+.team-comms-panel { display:flex; flex-direction:column; }
+.team-comms-empty { font-family:'Special Elite',cursive; font-size:11px; color:rgba(255,255,255,0.3); padding:16px; }
+.team-comms-feed  { display:flex; flex-direction:column; gap:6px; padding:8px; }
+.team-comms-msg   { border:1px solid rgba(255,255,255,0.07); padding:8px 10px;
+                    background:rgba(255,255,255,0.02); }
+.team-comms-msg.unread { border-color:rgba(255,255,255,0.18); background:rgba(255,255,255,0.04); }
+.team-comms-hdr   { display:flex; align-items:center; gap:6px; margin-bottom:5px; }
+.team-comms-avatar{ width:28px; height:28px; object-fit:cover; object-position:top; border:1px solid; flex-shrink:0; }
+.team-comms-sender{ font-family:'Bangers',cursive; font-size:12px; letter-spacing:1px; }
+.team-comms-wk    { font-family:'Special Elite',cursive; font-size:9px; color:rgba(255,255,255,0.35); }
+.team-comms-dot   { width:6px; height:6px; border-radius:50%; background:#d4171a; margin-left:auto; flex-shrink:0; }
+.team-comms-villain-line { font-family:'Special Elite',cursive; font-size:10px; color:rgba(255,255,255,0.4);
+                           font-style:italic; border-left:2px solid rgba(255,255,255,0.15); padding-left:8px; margin-bottom:4px; }
+.team-comms-text  { font-family:'Special Elite',cursive; font-size:11px; color:rgba(255,255,255,0.7);
+                    line-height:1.6; border-left:2px solid rgba(255,255,255,0.08); padding-left:8px; }
+.team-comms-responses { display:flex; flex-direction:column; gap:3px; margin-top:6px; }
+.team-comms-reply { font-family:'Special Elite',cursive; font-size:10px; padding:5px 8px;
+                    border:1px solid rgba(255,255,255,0.12); background:rgba(255,255,255,0.03);
+                    cursor:pointer; color:#fff; text-align:left; transition:all 0.12s; }
+.team-comms-reply:hover { background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.3); }
+.team-comms-fx { font-family:'Bangers',cursive; font-size:9px; margin-left:6px; }
+.team-comms-fx.pos { color:#2adb2a; }
+.team-comms-fx.neg { color:#d4171a; }
+.ts-power-kit{margin:8px 0;padding:8px 9px;border-left:4px solid;background:rgba(255,255,255,.035);display:flex;flex-direction:column;gap:3px}.ts-power-kit b{font:700 11px 'Oswald',sans-serif;letter-spacing:1px;color:#f0d64b}.ts-power-kit span{font:10px/1.35 Georgia,serif;color:rgba(255,255,255,.72)}.ts-power-kit small{font:700 8px 'Oswald',sans-serif;color:rgba(255,255,255,.4);letter-spacing:.5px}
+
+/* ── DIRECT ADDRESS ──────────────────────────────────────── */
+.team-direct-address { margin:8px; border:1px solid; padding:10px; }
+.team-da-header   { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+.team-da-portrait { width:32px; height:38px; object-fit:cover; object-position:top; border:2px solid; flex-shrink:0; }
+.team-da-to       { font-family:'Bangers',cursive; font-size:12px; letter-spacing:1px; }
+.team-da-from     { font-family:'Special Elite',cursive; font-size:9px; color:rgba(255,255,255,0.35); }
+.team-da-prompts  { display:flex; flex-direction:column; gap:3px; }
+.team-da-prompt   { font-family:'Special Elite',cursive; font-size:10px; padding:6px 8px;
+                    border:1px solid rgba(255,255,255,0.1); background:rgba(255,255,255,0.02);
+                    cursor:pointer; color:rgba(255,255,255,0.7); text-align:left; transition:all 0.12s; }
+.team-da-prompt:hover:not(.disabled) { background:rgba(255,255,255,0.07); border-color:rgba(255,255,255,0.25); }
+.team-da-prompt.disabled { opacity:0.35; cursor:not-allowed; }
+.team-da-exchange { display:flex; flex-direction:column; gap:6px; }
+.team-da-sent     { font-family:'Special Elite',cursive; font-size:11px; color:rgba(255,255,255,0.4);
+                    font-style:italic; }
+.team-da-response { font-family:'Special Elite',cursive; font-size:12px; color:rgba(255,255,255,0.8);
+                    border-left:3px solid; padding-left:10px; line-height:1.6; }
+.team-da-close    { font-family:'Bangers',cursive; font-size:10px; letter-spacing:2px; padding:5px 10px;
+                    border:1px solid rgba(255,255,255,0.15); background:transparent; color:rgba(255,255,255,0.4);
+                    cursor:pointer; align-self:flex-start; margin-top:4px; }
+
+/* ── ORDERS ──────────────────────────────────────────────── */
+.team-orders-panel { display:flex; flex-direction:column; }
+.team-order-block  { border-left:3px solid; margin:4px 8px; padding:6px 8px;
+                     background:rgba(255,255,255,0.02); }
+.team-ob-header    { display:flex; align-items:center; gap:8px; margin-bottom:5px; }
+.team-ob-portrait  { width:28px; height:34px; object-fit:cover; object-position:top; flex-shrink:0; }
+.team-ob-orders    { display:flex; flex-direction:column; gap:2px; }
+.team-ob-order     { display:flex; align-items:center; gap:6px; padding:4px 6px; border:1px solid transparent;
+                     cursor:pointer; transition:all 0.12s; }
+.team-ob-order:hover { background:rgba(255,255,255,0.04); }
+.team-ob-order.selected { background:rgba(255,255,255,0.06); }
+.team-ob-icon      { font-size:13px; flex-shrink:0; }
+.team-ob-label     { font-family:'Bangers',cursive; font-size:11px; letter-spacing:1px; }
+.team-ob-desc      { font-family:'Special Elite',cursive; font-size:9px; color:rgba(255,255,255,0.4); line-height:1.3; }
+
+/* ── DEPLOY ──────────────────────────────────────────────── */
+.team-deploy-panel     { display:flex; flex-direction:column; }
+.team-deploy-districts { display:flex; flex-direction:column; gap:4px; padding:8px; }
+.team-deploy-district  { border:1px solid; padding:6px 8px; }
+.team-dd-header        { display:flex; align-items:center; gap:8px; margin-bottom:5px; }
+.team-dd-num           { width:18px; height:18px; border-radius:50%; display:flex; align-items:center;
+                         justify-content:center; font-family:'Bangers',cursive; font-size:10px; color:#000; flex-shrink:0; }
+.team-dd-name          { font-family:'Bangers',cursive; font-size:11px; letter-spacing:1px; flex:1; }
+.team-dd-yield         { font-family:'Bangers',cursive; font-size:11px; color:#f5e642; }
+.team-dd-hench         { display:flex; align-items:center; gap:6px; padding:4px 6px; border:1px solid; }
+.team-dd-portrait      { width:24px; height:28px; object-fit:cover; object-position:top; flex-shrink:0; }
+.team-undeploy-btn     { font-family:'Bangers',cursive; font-size:10px; padding:2px 6px; border:none;
+                         background:rgba(212,23,26,0.3); color:#d4171a; cursor:pointer; margin-left:auto; }
+.team-undeploy-btn:hover { background:rgba(212,23,26,0.5); }
+.team-dd-empty    { padding:2px 0; }
+.team-deploy-select { font-family:'Bangers',cursive; font-size:10px; letter-spacing:1px; padding:3px 6px;
+                      background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.15);
+                      color:#fff; width:100%; }
+
+/* ── RELATIONS ───────────────────────────────────────────── */
+.team-relations-panel { display:flex; flex-direction:column; }
+.team-rel-card    { border:1px solid; margin:4px 8px; padding:8px; }
+.team-rel-portraits { display:flex; align-items:center; gap:8px; margin-bottom:5px; }
+.team-rel-portrait  { width:36px; height:42px; object-fit:cover; object-position:top; border:2px solid; flex-shrink:0; }
+.team-rel-centre    { flex:1; text-align:center; }
+.team-rel-type      { font-family:'Bangers',cursive; font-size:11px; letter-spacing:2px; }
+.team-rel-ops       { font-family:'Special Elite',cursive; font-size:9px; color:rgba(255,255,255,0.4); }
+.team-rel-names     { font-family:'Bangers',cursive; font-size:12px; letter-spacing:1px; margin-bottom:5px; }
+.team-rel-bar-row   { margin-bottom:4px; }
+.team-rel-bar       { height:5px; background:rgba(255,255,255,0.08); border-radius:3px; overflow:hidden; }
+.team-rel-chem      { font-family:'Special Elite',cursive; font-size:10px; }
+
+/* ── SHARED FORM PIPS ────────────────────────────────────── */
+.team-form-pip    { width:7px; height:7px; border-radius:50%; }
+.team-form-pip.w  { background:#2adb2a; }
+.team-form-pip.f  { background:#d4171a; }
+.team-form-pip.lg { width:10px; height:10px; }

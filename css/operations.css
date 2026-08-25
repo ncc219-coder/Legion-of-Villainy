@@ -1,0 +1,21 @@
+/* v3.3 — facility condition, repairs and headquarters operating ledger */
+.fm-economy{grid-template-columns:repeat(5,1fr)}
+.fm-condition{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:11px 16px;background:#111016;border-bottom:3px solid #060608}
+.fm-condition>div>span{font:700 8px 'Oswald',sans-serif;letter-spacing:1px;color:rgba(255,255,255,.5)}
+.fm-condition b{display:block;margin:2px 0;font:16px 'Bangers',Impact,sans-serif;letter-spacing:.7px}
+.fm-condition i{display:block;height:6px;margin:5px 0;background:rgba(255,255,255,.1)}
+.fm-condition i em{display:block;height:100%;background:#5ad38d}
+.fm-condition p{margin:0;color:rgba(255,255,255,.56);font-size:9px;line-height:1.35}
+.fm-condition.worn b{color:#efbb4b}.fm-condition.worn i em{background:#efbb4b}
+.fm-condition.damaged{background:#291215}.fm-condition.damaged b{color:#ff6d58}.fm-condition.damaged i em{background:#d83e3e}
+.fm-condition>button{min-width:92px;padding:7px;border:2px solid #f0d64b;background:#17131b;color:#f0d64b;font:700 9px 'Oswald',sans-serif;cursor:pointer}
+.fm-condition>button small{color:rgba(255,255,255,.62);font-size:8px}.fm-staffing.damaged{border-top-color:#df4a41;background:#301419}
+
+.ll-maintenance-card{padding:12px;margin-bottom:10px;background:#141217;border:2px solid rgba(255,255,255,.14);border-left:5px solid #5ac58d;color:#f2ead8}
+.ll-maintenance-card.warning{border-left-color:#e84d43;background:#241316}
+.ll-maintenance-card>header{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.ll-maintenance-card>header strong{font:25px 'Bangers',Impact,sans-serif;color:#5ac58d}.ll-maintenance-card.warning>header strong{color:#ff6757}
+.ll-maintenance-card>p{margin:6px 0;color:rgba(255,255,255,.6);font-size:9px;line-height:1.4}.ll-maintenance-costs{display:grid;grid-template-columns:repeat(2,1fr);gap:4px}.ll-maintenance-costs span{padding:6px;background:rgba(255,255,255,.045);font-size:8px;color:rgba(255,255,255,.55)}.ll-maintenance-costs b{display:block;color:#fff;font-size:12px}.ll-maintenance-actions{display:flex;gap:5px;margin-top:8px}.ll-maintenance-actions button{flex:1;padding:6px;border:1px solid rgba(240,214,75,.42);background:transparent;color:#f0d64b;font:700 8px 'Oswald',sans-serif;cursor:pointer}.ll-maintenance-actions button:disabled{opacity:.36}
+
+.mm-operations{border-top:6px solid #e9bd46}.mm-operations-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:14px}.mm-operations-grid span{padding:9px;background:#17151a;color:rgba(255,255,255,.55);font:700 8px 'Oswald',sans-serif;letter-spacing:.4px}.mm-operations-grid b{display:block;color:#f5ead2;font:20px 'Bangers',Impact,sans-serif}.mm-operations-grid span.alert b{color:#ef6151}.mm-operations-actions{display:flex;gap:7px;padding:0 14px 14px}.mm-operations-actions button,.mm-room-repair{flex:1;padding:8px;border:2px solid #dfb941;background:#18151b;color:#f0d64b;font:700 9px 'Oswald',sans-serif;cursor:pointer}.mm-room.damaged{border-color:#df4e43;background:#2a1518}.mm-room-condition{display:block;margin-top:4px;color:#ef6d5c;font:700 8px 'Oswald',sans-serif}.mm-room-repair{flex:0 0 auto;align-self:center;margin-right:10px}
+
+@media(max-width:700px){.fm-economy{grid-template-columns:repeat(2,1fr)}.fm-condition{grid-template-columns:1fr}.mm-operations-grid{grid-template-columns:repeat(2,1fr)}.mm-room-repair{grid-column:2;min-width:130px;margin:0}}

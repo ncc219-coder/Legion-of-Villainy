@@ -1,0 +1,678 @@
+/* ══════════════════════════════════════════════════════════
+   LAIR — Blueprint Grid Layout
+   ══════════════════════════════════════════════════════════ */
+
+/* ── OUTER LAYOUT ────────────────────────────────────────── */
+.lair-bp-layout {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  height: calc(100vh - 52px);
+  overflow: hidden;
+}
+
+/* ── MAIN PANEL (blueprint bg) ───────────────────────────── */
+.lair-bp-main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  /* Background set inline by _getVillainBg */
+}
+.lair-bp-overlay {
+  position: absolute;
+  inset: 0;
+  /* Subtle grid lines to give blueprint feel without an image */
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+.lair-bp-main > * { position: relative; z-index: 1; }
+
+/* ── TAB BAR ─────────────────────────────────────────────── */
+.lair-bp-tabs {
+  display: flex;
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+  flex-shrink: 0;
+}
+.lair-bp-tab {
+  font-family: 'Bangers', cursive;
+  font-size: 12px;
+  letter-spacing: 2px;
+  padding: 7px 18px;
+  cursor: pointer;
+  color: rgba(255,255,255,0.5);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: all 0.15s;
+  background: rgba(0,10,30,0.6);
+}
+.lair-bp-tab:hover  { color: rgba(255,255,255,0.8); background: rgba(0,20,60,0.7); }
+.lair-bp-tab.active { color: #fff; }
+
+/* ── MODE BAR ────────────────────────────────────────────── */
+.lair-bp-modebar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  flex-shrink: 0;
+  background: rgba(0,10,30,0.7);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  flex-wrap: wrap;
+}
+.lair-bp-mode-btn {
+  font-family: 'Bangers', cursive;
+  font-size: 11px;
+  letter-spacing: 1px;
+  padding: 5px 12px;
+  border: 1px solid rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.06);
+  color: rgba(255,255,255,0.6);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.lair-bp-mode-btn:hover  { background: rgba(255,255,255,0.12); color: #fff; }
+.lair-bp-mode-btn.active { border-color: transparent; }
+.lair-bp-hint {
+  font-family: 'Special Elite', cursive;
+  font-size: 10px;
+  color: rgba(255,255,255,0.5);
+  margin-left: 8px;
+  font-style: italic;
+  flex: 1;
+}
+
+/* ── GRID WRAP ───────────────────────────────────────────── */
+.lair-bp-grid-wrap {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 12px 16px;
+  min-height: 0;
+}
+.lair-bp-grid {
+  /* set by JS */
+}
+
+/* ── GRID CELLS ──────────────────────────────────────────── */
+.lair-cell {
+  position: relative;
+  border: 2px solid rgba(255,255,255,0.1);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: border-color 0.12s, background 0.12s, box-shadow 0.12s;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lair-cell:hover {
+  border-color: rgba(255,255,255,0.35) !important;
+  filter: brightness(1.2);
+  box-shadow: 0 0 8px rgba(255,255,255,0.08);
+}
+/* Path cells glow with villain colour */
+.lair-cell-path {
+  background: rgba(255,255,255,0.04);
+  border-color: rgba(255,255,255,0.18) !important;
+}
+.lair-cell-choke   { background: rgba(255,68,0,0.12);  border-color: rgba(255,68,0,0.5)  !important; }
+.lair-cell-range   { background: rgba(255,140,0,0.1);  border-color: rgba(255,140,0,0.35) !important; }
+.lair-cell-entrance{ background: rgba(245,230,66,0.15); border-color: #f5e642 !important; }
+.lair-cell-placeable{ background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.5) !important; border-style:dashed !important; }
+.lair-cell-selected { box-shadow: 0 0 0 3px rgba(255,255,255,0.7) !important; z-index: 2; }
+
+/* Room cell */
+.lair-cell-room {
+  background: transparent !important;
+  border-width: 3px !important;
+}
+.lair-cell-sanctum { box-shadow: inset 0 0 20px rgba(255,255,255,0.1); }
+.lair-cell-room-inner {
+  position: absolute;
+  inset: 0;
+  border: 2px solid;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.lair-cell-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  flex: 1;
+  min-height: 0;
+}
+.lair-cell-room-label {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 5px;
+  font-family: 'Bangers', cursive;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #000;
+  flex-shrink: 0;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.lair-cell-lvl {
+  margin-left: auto;
+  font-size: 8px;
+  opacity: 0.8;
+}
+.lair-cell-sanctum-badge {
+  position: absolute;
+  top: 3px;
+  right: 4px;
+  font-size: 14px;
+  filter: drop-shadow(0 0 4px gold);
+}
+
+/* Entrance cell */
+.lair-cell-entrance-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-family: 'Bangers', cursive;
+  font-size: 8px;
+  letter-spacing: 1px;
+  color: #f5e642;
+}
+.lair-cell-entrance-inner div { font-size: 20px; line-height: 1; }
+
+/* Weapon / trap cells */
+.lair-cell-weapon-inner,
+.lair-cell-trap-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid;
+  border-radius: 3px;
+  width: 90%;
+  height: 90%;
+  justify-content: center;
+}
+.lair-cell-icon       { font-size: 20px; line-height: 1; }
+.lair-cell-small-label {
+  font-family: 'Bangers', cursive;
+  font-size: 8px;
+  letter-spacing: 1px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* Henchman defender cell */
+.lair-cell-hench-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 90%;
+  height: 90%;
+  justify-content: center;
+  border: 1px solid;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.lair-cell-hench-img {
+  width: 38px;
+  height: 44px;
+  object-fit: cover;
+  object-position: top;
+  border-bottom: 2px solid;
+}
+
+/* Path dot / choke */
+.lair-cell-path-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(245,230,66,0.5);
+}
+.lair-cell-choke-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+.lair-cell-choke-icon  { font-size: 18px; }
+.lair-cell-choke-label {
+  font-family: 'Bangers', cursive;
+  font-size: 8px;
+  letter-spacing: 1px;
+  color: #ff4400;
+}
+
+/* Build hint */
+.lair-cell-build-hint {
+  font-family: 'Bangers', cursive;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: rgba(255,255,255,0.5);
+  text-align: center;
+  line-height: 1.3;
+}
+.lair-cell-range-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255,140,0,0.6);
+}
+
+/* ── STATS STRIP ─────────────────────────────────────────── */
+.lair-bp-stats-strip {
+  display: flex;
+  gap: 16px;
+  padding: 4px 12px;
+  background: rgba(0,10,30,0.85);
+  border-top: 1px solid rgba(255,255,255,0.1);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+.lair-bps-item {
+  font-family: 'Bangers', cursive;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,0.45);
+}
+.lair-bps-item span {
+  font-size: 14px;
+  color: #fff;
+  margin-right: 4px;
+}
+
+/* ── TAB CONTENT (defense/threat) ────────────────────────── */
+.lair-tab-content-wrap {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 20px;
+  max-width: 700px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ── SIDEBAR ─────────────────────────────────────────────── */
+.lair-bp-sidebar {
+  border-left: 1px solid rgba(255,255,255,0.12);
+  overflow-y: auto;
+  background: rgba(0,8,24,0.92);
+}
+.lair-sb-content { padding: 0 0 12px; }
+.lair-sb-header  { padding: 12px 14px; margin-bottom: 4px; }
+.lair-sb-title   { font-family: 'Bangers', cursive; font-size: 20px; letter-spacing: 3px; }
+.lair-sb-meta    {
+  font-family: 'Bangers', cursive;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,0.4);
+  display: flex;
+  gap: 12px;
+  margin-top: 4px;
+}
+.lair-sb-section {
+  font-family: 'Bangers', cursive;
+  font-size: 8px;
+  letter-spacing: 3px;
+  color: rgba(255,255,255,0.3);
+  padding: 8px 14px 3px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.lair-sb-raid-warn {
+  font-family: 'Bangers', cursive;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #d4171a;
+  padding: 6px 14px;
+  border-bottom: 1px solid rgba(212,23,26,0.2);
+  animation: warnPulse 1.5s ease-in-out infinite;
+}
+
+/* Placed items row */
+.lair-sb-placed {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 14px;
+  font-family: 'Bangers', cursive;
+  font-size: 11px;
+  letter-spacing: 1px;
+  border-left: 3px solid transparent;
+}
+.lair-sb-key     { font-size: 9px; color: rgba(255,255,255,0.3); margin-left: auto; }
+.lair-sb-range-btn {
+  font-size: 13px;
+  padding: 1px 5px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: transparent;
+  color: rgba(255,255,255,0.4);
+  cursor: pointer;
+}
+.lair-sb-range-btn.active { color: #f5e642; border-color: #f5e64266; }
+.lair-sb-del-btn {
+  font-size: 10px;
+  padding: 1px 5px;
+  border: none;
+  background: rgba(212,23,26,0.2);
+  color: #d4171a;
+  cursor: pointer;
+}
+.lair-sb-del-btn:hover { background: rgba(212,23,26,0.4); }
+
+/* Room list */
+.lair-sb-room-list { display: flex; flex-direction: column; gap: 3px; padding: 4px 10px; }
+.lair-sb-room-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px;
+  border: 1px solid rgba(255,255,255,0.07);
+  border-left: 3px solid;
+  cursor: pointer;
+  background: rgba(255,255,255,0.02);
+  transition: all 0.12s;
+}
+.lair-sb-room-card:hover:not(.unavailable) { background: rgba(255,255,255,0.06); }
+.lair-sb-room-card.unavailable { opacity: 0.35; cursor: not-allowed; }
+.lair-sb-room-card.placing     { background: rgba(245,230,66,0.07); border-color: #f5e64266; }
+.lair-sb-room-img  { width: 38px; height: 38px; object-fit: cover; object-position: top; flex-shrink: 0; }
+.lair-sb-room-icon { width: 38px; height: 38px; display:flex; align-items:center; justify-content:center; font-size:22px; flex-shrink:0; }
+.lair-sb-room-body { flex: 1; min-width: 0; }
+.lair-sb-room-name { font-family: 'Bangers', cursive; font-size: 12px; letter-spacing: 1px; }
+.lair-sb-room-desc { font-family: 'Special Elite', cursive; font-size: 9px; color: rgba(255,255,255,0.45); line-height: 1.3; margin-top: 2px; }
+.lair-sb-room-req  { font-family: 'Bangers', cursive; font-size: 8px; letter-spacing: 1px; color: #ff8c00; }
+.lair-sb-room-cost { font-family: 'Bangers', cursive; font-size: 14px; flex-shrink: 0; }
+
+/* Item cards (weapons/traps/henchmen) */
+.lair-sb-item-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid rgba(255,255,255,0.07);
+  border-left: 3px solid;
+  cursor: pointer;
+  background: rgba(255,255,255,0.02);
+  margin-bottom: 3px;
+  transition: all 0.12s;
+}
+.lair-sb-item-card:hover:not(.unavailable) { background: rgba(255,255,255,0.06); }
+.lair-sb-item-card.unavailable { opacity: 0.35; cursor: not-allowed; }
+.lair-sb-item-card.selected    { background: rgba(255,255,255,0.08); }
+.lair-sbi-icon     { font-size: 20px; flex-shrink: 0; width: 28px; text-align: center; }
+.lair-sbi-portrait { width: 36px; height: 44px; object-fit: cover; object-position: top; flex-shrink: 0; }
+.lair-sbi-body     { flex: 1; min-width: 0; }
+.lair-sbi-name     { font-family: 'Bangers', cursive; font-size: 12px; letter-spacing: 1px; }
+.lair-sbi-desc     { font-family: 'Special Elite', cursive; font-size: 9px; color: rgba(255,255,255,0.5); line-height: 1.4; margin-top: 2px; }
+.lair-sbi-stats    { font-family: 'Bangers', cursive; font-size: 8px; letter-spacing: 1px; color: rgba(255,255,255,0.35); margin-top: 3px; }
+.lair-sbi-cost     { font-family: 'Bangers', cursive; font-size: 13px; flex-shrink: 0; }
+.lair-sb-cancel    {
+  font-family: 'Bangers', cursive; font-size: 10px; letter-spacing: 2px;
+  padding: 6px 14px; margin: 8px 10px 0;
+  border: 1px solid rgba(255,255,255,0.15); background: transparent;
+  color: rgba(255,255,255,0.4); cursor: pointer; display: block;
+}
+.lair-sb-cancel:hover { color: #fff; border-color: rgba(255,255,255,0.35); }
+.lair-sb-back {
+  font-family: 'Bangers', cursive; font-size: 10px; letter-spacing: 1px;
+  padding: 5px 14px; margin: 8px 14px 0; display: block;
+  border: 1px solid rgba(255,255,255,0.15); background: transparent;
+  color: rgba(255,255,255,0.4); cursor: pointer;
+}
+.lair-sb-back:hover { color: #fff; }
+
+/* Upgrade panel */
+.lair-upgrade-full-img { width: 100%; height: 120px; object-fit: cover; object-position: center top; }
+.lair-upgrade-name     { font-family: 'Bangers', cursive; font-size: 18px; letter-spacing: 2px; padding: 8px 14px 0; }
+.lair-upgrade-level    { font-family: 'Bangers', cursive; font-size: 9px; letter-spacing: 2px; color: rgba(255,255,255,0.3); padding: 2px 14px; }
+.lair-upgrade-cur-desc { font-family: 'Special Elite', cursive; font-size: 11px; color: rgba(255,255,255,0.6); padding: 5px 14px; line-height: 1.5; }
+.lair-sanctum-env-card { margin: 6px 14px; padding: 8px 10px; border: 1px solid; }
+.lair-upgrade-next     { margin: 8px 14px; padding: 10px 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 4px; }
+.lair-upgrade-btn      {
+  font-family: 'Bangers', cursive; font-size: 12px; letter-spacing: 2px;
+  padding: 8px 16px; border: none; cursor: pointer; margin-top: 4px;
+  transition: filter 0.15s; align-self: flex-start;
+}
+.lair-upgrade-btn:hover:not(.disabled) { filter: brightness(1.2); }
+.lair-upgrade-btn.disabled { cursor: not-allowed !important; }
+
+/* ── DEFENSE TAB ─────────────────────────────────────────── */
+.lair-defense-tab  { display: flex; flex-direction: column; gap: 14px; }
+.lair-dt-header    { display: flex; justify-content: space-between; align-items: flex-start; }
+.lair-dt-title     { font-family: 'Bangers', cursive; font-size: 20px; letter-spacing: 3px; }
+.lair-dt-rating    { text-align: center; padding: 8px 16px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.08); }
+.lair-dt-rating-val{ font-family: 'Bangers', cursive; font-size: 28px; }
+.lair-dt-rating-label { font-family: 'Bangers', cursive; font-size: 8px; letter-spacing: 2px; color: rgba(255,255,255,0.3); }
+.lair-dt-simulation{ padding: 10px 12px; border: 1px solid rgba(255,255,255,0.08); background: rgba(0,0,0,0.2); }
+.lair-dt-sim-title { font-family: 'Bangers', cursive; font-size: 9px; letter-spacing: 2px; color: rgba(255,255,255,0.3); margin-bottom: 6px; }
+.lair-dt-sim-bar   { height: 8px; background: rgba(255,255,255,0.08); border-radius: 4px; overflow: hidden; margin-bottom: 5px; }
+.lair-dt-sim-fill  { height: 100%; border-radius: 4px; transition: width 0.4s; }
+.lair-dt-sim-result{ font-family: 'Special Elite', cursive; font-size: 11px; color: rgba(255,255,255,0.6); }
+.lair-dt-section   { font-family: 'Bangers', cursive; font-size: 9px; letter-spacing: 3px; color: rgba(255,255,255,0.3); border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 3px; }
+.lair-dt-path      { display: flex; flex-direction: column; gap: 0; }
+.lair-dt-step      { display: flex; gap: 8px; align-items: flex-start; padding: 5px 8px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); }
+.lair-dt-step-num  { font-family: 'Bangers', cursive; font-size: 13px; width: 20px; flex-shrink: 0; }
+.lair-dt-step-content { flex: 1; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-family: 'Bangers', cursive; font-size: 11px; letter-spacing: 1px; }
+.lair-dt-step-badge{ font-family: 'Bangers', cursive; font-size: 8px; letter-spacing: 1px; }
+.lair-dt-arrow     { text-align: center; color: rgba(255,255,255,0.2); font-size: 10px; line-height: 1; }
+.lair-dt-no-path   { font-family: 'Special Elite', cursive; font-size: 11px; color: rgba(255,255,255,0.35); font-style: italic; }
+
+/* Test section */
+.lair-test-row     { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.lair-test-label   { font-family: 'Bangers', cursive; font-size: 9px; letter-spacing: 2px; color: rgba(255,255,255,0.4); width: 70px; flex-shrink: 0; }
+.lair-test-select  { font-family: 'Special Elite', cursive; font-size: 10px; padding: 4px 8px; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.15); color: #fff; flex: 1; }
+.lair-test-btn     { font-family: 'Bangers', cursive; font-size: 13px; letter-spacing: 2px; padding: 10px 20px; border: none; color: #000; cursor: pointer; margin-top: 6px; width: 100%; transition: filter 0.15s; }
+.lair-test-btn:hover { filter: brightness(1.2); }
+
+/* ── THREAT TAB ──────────────────────────────────────────── */
+.lair-threat-tab      { display: flex; flex-direction: column; gap: 12px; }
+.lair-threat-warning  { border: 2px solid; padding: 12px; background: rgba(212,23,26,0.08); animation: warnPulse 2s ease-in-out infinite; }
+.lair-tw-title        { font-family: 'Bangers', cursive; font-size: 16px; letter-spacing: 3px; color: #d4171a; }
+.lair-tw-source       { font-family: 'Bangers', cursive; font-size: 22px; letter-spacing: 3px; margin: 3px 0; }
+.lair-tw-week         { font-family: 'Special Elite', cursive; font-size: 11px; color: rgba(255,255,255,0.6); }
+.lair-threat-block    { padding: 10px 12px; border: 1px solid rgba(255,255,255,0.08); background: rgba(0,0,0,0.2); }
+.lair-tb-label        { font-family: 'Bangers', cursive; font-size: 9px; letter-spacing: 2px; color: rgba(255,255,255,0.3); margin-bottom: 6px; }
+.lair-tb-gauge        { height: 8px; background: rgba(255,255,255,0.08); border-radius: 4px; overflow: hidden; margin-bottom: 5px; }
+.lair-tb-fill         { height: 100%; border-radius: 4px; transition: width 0.4s; }
+.lair-tb-val          { font-family: 'Bangers', cursive; font-size: 16px; }
+.lair-tb-status       { font-family: 'Bangers', cursive; font-size: 11px; letter-spacing: 1px; }
+.lair-threat-section  { font-family: 'Bangers', cursive; font-size: 9px; letter-spacing: 3px; color: rgba(255,255,255,0.3); border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 3px; }
+.lair-hero-threat     { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid; background: rgba(0,0,0,0.2); }
+.lair-ht-portrait     { width: 40px; height: 48px; object-fit: cover; object-position: top; border: 2px solid; flex-shrink: 0; }
+.lair-ht-info         { flex: 1; min-width: 0; }
+.lair-ht-threat       { text-align: center; flex-shrink: 0; }
+.lair-last-raid       { padding: 8px 12px; border: 1px solid rgba(255,255,255,0.08); background: rgba(0,0,0,0.2); }
+.lair-lr-row          { display: flex; justify-content: space-between; font-family: 'Bangers', cursive; font-size: 11px; letter-spacing: 1px; padding: 3px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+.lair-lr-row span:first-child { color: rgba(255,255,255,0.4); }
+
+/* ── LAIR DEFENSE SCREEN ─────────────────────────────────── */
+#lair-defense-overlay {
+  position: fixed; inset: 0; z-index: 2000;
+  background: #050308;
+  display: flex; flex-direction: column;
+  animation: lddFadeIn 0.3s ease;
+  opacity: 1;
+  pointer-events: all;
+}
+@keyframes lddFadeIn { from{opacity:0} to{opacity:1} }
+@keyframes lddPulse  { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+.ldd-test-banner  { background: #1a1000; border-bottom: 2px solid #f5e642; font-family: 'Bangers', cursive; font-size: 10px; letter-spacing: 3px; color: #f5e642; padding: 4px 12px; text-align: center; flex-shrink: 0; }
+.ldd-layout       { display: flex; flex-direction: column; height: 100%; overflow: hidden; }
+.ldd-topbar       { display: flex; align-items: center; gap: 12px; padding: 8px 14px; flex-shrink: 0; background: rgba(0,0,0,0.5); border-bottom: 1px solid rgba(255,255,255,0.07); }
+.ldd-topbar-title { font-family: 'Bangers', cursive; font-size: 16px; letter-spacing: 2px; flex-shrink: 0; }
+.ldd-attacker-bars{ display: flex; gap: 8px; flex: 1; flex-wrap: wrap; }
+.ldd-ab-card      { display: flex; align-items: center; gap: 5px; padding: 3px 7px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.08); transition: opacity 0.4s; }
+.ldd-ab-card.dead { opacity: 0.35; }
+.ldd-ab-portrait  { width: 24px; height: 28px; object-fit: cover; object-position: top; border: 1px solid; flex-shrink: 0; }
+.ldd-ab-icon      { font-size: 16px; flex-shrink: 0; }
+.ldd-ab-info      { min-width: 60px; }
+.ldd-ab-name      { font-family: 'Bangers', cursive; font-size: 10px; letter-spacing: 1px; }
+.ldd-ab-bar       { height: 4px; background: rgba(255,255,255,0.08); border-radius: 2px; overflow: hidden; margin: 2px 0; }
+.ldd-ab-fill      { height: 100%; border-radius: 2px; transition: width 0.4s; }
+.ldd-ab-hp        { font-family: 'Bangers', cursive; font-size: 9px; }
+.ldd-ab-statuses  { display: flex; gap: 2px; flex-wrap: wrap; }
+.ldd-status-chip  { font-family: 'Bangers', cursive; font-size: 7px; letter-spacing: 1px; padding: 1px 3px; background: rgba(255,140,0,0.3); border: 1px solid rgba(255,140,0,0.4); color: #ff8c00; }
+.ldd-topbar-right { flex-shrink: 0; }
+.ldd-step-counter { font-family: 'Bangers', cursive; font-size: 11px; letter-spacing: 1px; color: rgba(255,255,255,0.4); }
+.ldd-main         { flex: 1; display: grid; grid-template-columns: auto 1fr 260px; overflow: hidden; }
+.ldd-map-panel    { border-right: 1px solid rgba(255,255,255,0.07); overflow: auto; padding: 12px; background: rgba(0,0,0,0.3); }
+.ldd-map-title    { font-family: 'Bangers', cursive; font-size: 9px; letter-spacing: 3px; color: rgba(255,255,255,0.25); margin-bottom: 8px; }
+.ldd-atk-dot      { position: absolute; width: 14px; height: 14px; border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%,-50%); animation: lddPulse 0.8s ease-in-out infinite; border: 2px solid rgba(0,0,0,0.5); }
+.ldd-room-panel   { overflow-y: auto; transition: opacity 0.3s; }
+.ldd-rp-content   { padding: 16px; display: flex; flex-direction: column; gap: 10px; height: 100%; box-sizing: border-box; }
+.ldd-rp-step      { font-family: 'Bangers', cursive; font-size: 9px; letter-spacing: 3px; }
+.ldd-rp-name      { font-family: 'Bangers', cursive; font-size: 22px; letter-spacing: 2px; line-height: 1; }
+.ldd-rp-env       { font-family: 'Special Elite', cursive; font-size: 10px; font-style: italic; margin-top: 3px; }
+.ldd-rp-defenses  { display: flex; flex-direction: column; gap: 6px; }
+.ldd-defense-item { display: flex; gap: 8px; align-items: flex-start; padding: 8px 10px; border: 1px solid; }
+.ldd-di-icon      { font-size: 20px; flex-shrink: 0; }
+.ldd-di-name      { font-family: 'Bangers', cursive; font-size: 14px; letter-spacing: 1px; }
+.ldd-di-desc      { font-family: 'Special Elite', cursive; font-size: 10px; color: rgba(255,255,255,0.5); margin-top: 2px; }
+.ldd-no-defense   { font-family: 'Special Elite', cursive; font-size: 11px; color: rgba(255,255,255,0.25); padding: 4px 0; font-style: italic; }
+.ldd-hench-section{ display: flex; flex-direction: column; gap: 8px; }
+.ldd-hs-header    { display: flex; gap: 10px; align-items: center; }
+.ldd-hs-portrait  { width: 42px; height: 50px; object-fit: cover; object-position: top; border: 2px solid; flex-shrink: 0; }
+.ldd-hs-name      { font-family: 'Bangers', cursive; font-size: 15px; letter-spacing: 2px; }
+.ldd-hs-special   { font-family: 'Special Elite', cursive; font-size: 10px; color: rgba(255,255,255,0.5); }
+.ldd-intercept-row{ display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+.ldd-ia-btn       { padding: 8px; border: 2px solid; cursor: pointer; text-align: center; transition: all 0.15s; }
+.ldd-ia-btn:hover { background: rgba(255,255,255,0.05); }
+.ldd-ia-icon      { font-size: 18px; margin-bottom: 3px; }
+.ldd-ia-label     { font-family: 'Bangers', cursive; font-size: 13px; letter-spacing: 1px; }
+.ldd-ia-desc      { font-family: 'Special Elite', cursive; font-size: 9px; color: rgba(255,255,255,0.5); margin-top: 2px; line-height: 1.3; }
+.ldd-sanctum-warn { padding: 10px 12px; border: 2px solid; }
+.ldd-sw-title     { font-family: 'Bangers', cursive; font-size: 16px; letter-spacing: 2px; }
+.ldd-sw-desc      { font-family: 'Special Elite', cursive; font-size: 11px; color: rgba(255,255,255,0.6); margin-top: 4px; line-height: 1.5; }
+.ldd-rp-actions   { margin-top: auto; padding-top: 8px; }
+.ldd-rp-choose    { font-family: 'Special Elite', cursive; font-size: 11px; color: rgba(255,255,255,0.4); padding: 8px; border: 1px dashed rgba(255,255,255,0.1); text-align: center; font-style: italic; }
+.ldd-proceed-btn  { font-family: 'Bangers', cursive; font-size: 14px; letter-spacing: 2px; padding: 12px; border: none; color: #000; cursor: pointer; width: 100%; transition: filter 0.15s; }
+.ldd-proceed-btn:hover { filter: brightness(1.15); }
+.ldd-outcome-title{ font-family: 'Bangers', cursive; font-size: 28px; letter-spacing: 3px; }
+.ldd-outcome-desc { font-family: 'Special Elite', cursive; font-size: 12px; color: rgba(255,255,255,0.65); line-height: 1.6; }
+.ldd-finish-btn   { font-family: 'Bangers', cursive; font-size: 14px; letter-spacing: 2px; padding: 12px; border: 2px solid; background: rgba(0,0,0,0.4); cursor: pointer; transition: all 0.15s; margin-top: auto; }
+.ldd-finish-btn:hover { background: rgba(255,255,255,0.08); }
+.ldd-log-panel    { border-left: 1px solid rgba(255,255,255,0.07); display: flex; flex-direction: column; overflow: hidden; background: rgba(0,0,0,0.25); }
+.ldd-log-title    { font-family: 'Bangers', cursive; font-size: 9px; letter-spacing: 3px; color: rgba(255,255,255,0.25); padding: 8px 10px 4px; flex-shrink: 0; }
+.ldd-log          { flex: 1; overflow-y: auto; padding: 4px 8px; display: flex; flex-direction: column; gap: 3px; }
+.ldd-log-entry    { font-family: 'Special Elite', cursive; font-size: 9px; color: rgba(255,255,255,0.6); border-left: 2px solid; padding: 3px 5px; line-height: 1.4; }
+
+/* ── TEST REPORT ─────────────────────────────────────────── */
+.test-report-panel  { background: #080c18; border: 1px solid rgba(255,255,255,0.15); padding: 28px; max-width: 440px; width: 90%; display: flex; flex-direction: column; gap: 14px; }
+.test-report-title  { font-family: 'Bangers', cursive; font-size: 22px; letter-spacing: 3px; }
+.test-report-badge  { font-family: 'Bangers', cursive; font-size: 16px; letter-spacing: 2px; }
+.test-report-grid   { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.test-rg-item       { text-align: center; padding: 8px; background: rgba(255,255,255,0.04); }
+.test-rg-val        { font-family: 'Bangers', cursive; font-size: 22px; }
+.test-rg-lbl        { font-family: 'Bangers', cursive; font-size: 7px; letter-spacing: 1px; color: rgba(255,255,255,0.3); }
+.test-report-advice { font-family: 'Special Elite', cursive; font-size: 11px; color: #f5e642; line-height: 1.5; border-left: 2px solid rgba(245,230,66,0.3); padding-left: 8px; }
+.test-report-close  { font-family: 'Bangers', cursive; font-size: 13px; letter-spacing: 2px; padding: 10px; border: 1px solid rgba(255,255,255,0.2); background: transparent; color: #fff; cursor: pointer; }
+.test-report-close:hover { background: rgba(255,255,255,0.08); }
+
+/* ══════════════════════════════════════════════════════════
+   LAIR DEFENSE SCREEN v2 — Real-time tower defense
+   ══════════════════════════════════════════════════════════ */
+
+#lair-defense-overlay {
+  position: fixed; inset: 0; z-index: 2000;
+  background: #05050e;
+  display: flex; flex-direction: column;
+  opacity: 1; pointer-events: all;
+  transition: opacity 0.3s;
+}
+
+.ldd2-test-banner {
+  background: #1a1400; border-bottom: 2px solid #f5e642;
+  font-family: 'Bangers', cursive; font-size: 10px;
+  letter-spacing: 3px; color: #f5e642;
+  padding: 4px 12px; text-align: center; flex-shrink: 0;
+}
+
+/* Top bar */
+.ldd2-layout   { display: flex; flex-direction: column; height: 100%; overflow: hidden; }
+.ldd2-topbar   { display: flex; align-items: center; gap: 12px; padding: 7px 14px;
+                 flex-shrink: 0; background: rgba(0,0,0,0.5);
+                 border-bottom: 1px solid rgba(255,255,255,0.08); }
+.ldd2-title    { font-family: 'Bangers', cursive; font-size: 15px; letter-spacing: 2px;
+                 flex-shrink: 0; }
+.ldd2-hp-bars  { display: flex; gap: 8px; flex: 1; flex-wrap: wrap; }
+.ldd2-controls { display: flex; gap: 6px; flex-shrink: 0; }
+.ldd2-ctrl-btn { font-family: 'Bangers', cursive; font-size: 10px; letter-spacing: 1px;
+                 padding: 4px 10px; border: 1px solid rgba(255,255,255,0.2);
+                 background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.6);
+                 cursor: pointer; transition: all 0.15s; }
+.ldd2-ctrl-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
+.ldd2-ctrl-btn.active { background: rgba(245,230,66,0.15); border-color: #f5e642; color: #f5e642; }
+
+/* Main area */
+.ldd2-main       { flex: 1; display: flex; overflow: hidden; }
+.ldd2-canvas-wrap {
+  flex-shrink: 0; position: relative;
+  display: flex; align-items: center; justify-content: center;
+  background: #080810; overflow: hidden;
+  border-right: 1px solid rgba(255,255,255,0.07);
+  padding: 12px;
+}
+#ldd2-canvas { image-rendering: pixelated; }
+
+/* Right panel */
+.ldd2-right      { flex: 1; display: flex; flex-direction: column; overflow: hidden;
+                   background: rgba(0,0,0,0.3); min-width: 220px; max-width: 300px; }
+.ldd2-log-title  { font-family: 'Bangers', cursive; font-size: 9px; letter-spacing: 3px;
+                   color: rgba(255,255,255,0.25); padding: 8px 10px 4px; flex-shrink: 0; }
+.ldd2-log        { flex: 1; overflow-y: auto; padding: 4px 8px 8px;
+                   display: flex; flex-direction: column; gap: 3px; }
+.ldd2-log-entry  { font-family: 'Special Elite', cursive; font-size: 10px;
+                   color: rgba(255,255,255,0.65); border-left: 2px solid;
+                   padding: 3px 6px; line-height: 1.4; word-break: break-word; }
+
+/* Outcome panel */
+.ldd2-outcome-panel {
+  background: #0a0a14; border: 1px solid rgba(255,255,255,0.12);
+  padding: 28px 32px; max-width: 480px; width: 90%;
+  display: flex; flex-direction: column; gap: 16px;
+}
+.ldd2-outcome-title  { font-family: 'Bangers', cursive; font-size: 28px; letter-spacing: 3px; }
+.ldd2-outcome-desc   { font-family: 'Special Elite', cursive; font-size: 13px;
+                       color: rgba(255,255,255,0.65); line-height: 1.6; }
+.ldd2-outcome-stats  { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 8px; }
+.ldd2-os-item        { text-align: center; padding: 8px; background: rgba(255,255,255,0.04); }
+.ldd2-os-val         { font-family: 'Bangers', cursive; font-size: 24px; }
+.ldd2-os-lbl         { font-family: 'Bangers', cursive; font-size: 7px; letter-spacing: 2px;
+                       color: rgba(255,255,255,0.3); }
+.ldd2-outcome-survivors { display: flex; flex-direction: column; gap: 5px; }
+.ldd2-surv           { display: flex; align-items: center; gap: 10px; padding: 6px 10px;
+                       border: 1px solid; background: rgba(0,0,0,0.3); }
+.ldd2-outcome-btn    { font-family: 'Bangers', cursive; font-size: 15px; letter-spacing: 2px;
+                       padding: 13px; border: none; cursor: pointer; transition: filter 0.15s; }
+.ldd2-outcome-btn:hover { filter: brightness(1.15); }
+
+/* Henchman decision buttons */
+.ldd2-hench-btn { transition: all 0.15s; }
+.ldd2-hench-btn:hover { filter: brightness(1.2); }
+
+/* Placement mode hint */
+.lair-cell-place-hint {
+  font-family: 'Bangers', cursive;
+  font-size: 22px;
+  color: rgba(255,255,255,0.15);
+  line-height: 1;
+}
+/* Empty cells in place mode get a dashed border */
+.lair-cell-empty:has(.lair-cell-place-hint) {
+  border-style: dashed !important;
+  border-color: rgba(255,255,255,0.15) !important;
+}

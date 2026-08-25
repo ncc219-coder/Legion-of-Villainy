@@ -1,0 +1,216 @@
+/* ══════════════════════════════════════════════════════════
+   OVERVIEW — City Intelligence War Room
+   ══════════════════════════════════════════════════════════ */
+
+/* ── GRID LAYOUT ─────────────────────────────────────────── */
+.ov2-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr 260px;
+  height: calc(100vh - 52px);
+  overflow: hidden;
+  gap: 0;
+  background: #0a0a12;
+}
+
+/* ── LEFT COLUMN: Villain dossier ────────────────────────── */
+.ov2-left {
+  border-right: 1px solid rgba(255,255,255,0.07);
+  overflow-y: auto;
+  background: #080810;
+}
+.ov2-villain-dossier { display: flex; flex-direction: column; }
+.ov2-portrait-wrap   { position: relative; width: 100%; height: 200px; overflow: hidden; flex-shrink: 0; }
+.ov2-portrait        { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.ov2-portrait-vignette { position: absolute; inset: 0; }
+.ov2-villain-nameplate {
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.ov2-villain-name    { font-family: 'Bangers', cursive; font-size: 22px; letter-spacing: 3px; line-height: 1; }
+.ov2-villain-role    { font-family: 'Bangers', cursive; font-size: 9px; letter-spacing: 2px; color: rgba(255,255,255,0.35); margin-top: 2px; }
+.ov2-chapter-block   { padding: 8px 12px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+.ov2-section-lbl     { font-family: 'Bangers', cursive; font-size: 8px; letter-spacing: 3px; color: rgba(255,255,255,0.25); padding: 6px 12px 2px; }
+.ov2-chapter-title   { font-family: 'Bangers', cursive; font-size: 14px; letter-spacing: 1px; border-left: 2px solid; padding-left: 8px; margin: 3px 0; }
+.ov2-chapter-preview { font-family: 'Special Elite', cursive; font-size: 10px; color: rgba(255,255,255,0.45); line-height: 1.5; padding-left: 10px; margin-top: 3px; }
+.ov2-stages          { display: flex; gap: 4px; padding-left: 10px; margin-top: 6px; }
+.ov2-stage           { width: 18px; height: 6px; border: 1px solid rgba(255,255,255,0.2); border-radius: 3px; }
+.ov2-stage.done      { }
+.ov2-stage.current   { border-width: 2px; }
+.ov2-stage.locked    { background: rgba(255,255,255,0.03); }
+
+.ov2-stat-row        { display: flex; align-items: center; gap: 6px; padding: 3px 12px; }
+.ov2-stat-lbl        { font-family: 'Bangers', cursive; font-size: 9px; letter-spacing: 1px; color: rgba(255,255,255,0.35); width: 70px; flex-shrink: 0; }
+.ov2-stat-track      { flex: 1; height: 5px; background: rgba(255,255,255,0.07); border-radius: 3px; overflow: hidden; }
+.ov2-stat-fill       { height: 100%; border-radius: 3px; transition: width 0.4s; }
+.ov2-stat-val        { font-family: 'Bangers', cursive; font-size: 14px; width: 20px; text-align: right; flex-shrink: 0; }
+.ov2-passive         { margin: 4px 12px 8px; padding: 7px 10px; border-left: 2px solid; background: rgba(255,255,255,0.02); }
+.ov2-passive-name    { font-family: 'Bangers', cursive; font-size: 12px; letter-spacing: 1px; }
+.ov2-passive-desc    { font-family: 'Special Elite', cursive; font-size: 10px; color: rgba(255,255,255,0.5); margin-top: 3px; line-height: 1.4; }
+
+/* ── CENTRE COLUMN ────────────────────────────────────────── */
+.ov2-centre          { overflow-y: auto; display: flex; flex-direction: column; gap: 0; background: linear-gradient(180deg,#0d0d18,#0a0a12); }
+
+/* City Pulse Strip */
+.ov2-pulse-strip     { padding: 10px 14px; background: rgba(0,0,0,0.4); border-bottom: 1px solid rgba(255,255,255,0.07); flex-shrink: 0; }
+.ov2-pulse-title     { font-family: 'Bangers', cursive; font-size: 9px; letter-spacing: 3px; color: rgba(255,255,255,0.25); margin-bottom: 8px; }
+.ov2-pulse-items     { display: flex; gap: 16px; }
+.ov2-pulse-item      { flex: 1; }
+.ov2-pulse-label     { font-family: 'Bangers', cursive; font-size: 8px; letter-spacing: 2px; color: rgba(255,255,255,0.3); margin-bottom: 4px; }
+.ov2-pulse-bar       { height: 5px; background: rgba(255,255,255,0.07); border-radius: 3px; overflow: hidden; margin-bottom: 3px; }
+.ov2-pulse-bar div   { height: 100%; border-radius: 3px; transition: width 0.5s; }
+.ov2-pulse-val       { font-family: 'Bangers', cursive; font-size: 13px; }
+
+/* Active threats */
+.ov2-threats         { padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.ov2-quiet           { font-family: 'Special Elite', cursive; font-size: 11px; color: rgba(255,255,255,0.3); font-style: italic; padding: 4px 0; }
+.ov2-threat-card     {
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 8px 10px; margin-bottom: 6px;
+  border: 1px solid rgba(255,255,255,0.07); border-left: 3px solid;
+  background: rgba(0,0,0,0.25);
+}
+.ov2-tc-header       { display: flex; align-items: center; gap: 8px; }
+.ov2-tc-icon         { font-size: 18px; flex-shrink: 0; }
+.ov2-tc-who          { flex: 1; }
+.ov2-tc-name         { font-family: 'Bangers', cursive; font-size: 13px; letter-spacing: 1px; }
+.ov2-tc-role         { font-family: 'Bangers', cursive; font-size: 8px; letter-spacing: 1px; color: rgba(255,255,255,0.35); }
+.ov2-tc-status       { font-family: 'Bangers', cursive; font-size: 9px; letter-spacing: 2px; flex-shrink: 0; }
+.ov2-tc-type         { font-family: 'Bangers', cursive; font-size: 8px; letter-spacing: 2px; }
+.ov2-tc-desc         { font-family: 'Special Elite', cursive; font-size: 10px; color: rgba(255,255,255,0.55); line-height: 1.5; }
+.ov2-tc-respond-btn  {
+  font-family: 'Bangers', cursive; font-size: 9px; letter-spacing: 2px;
+  padding: 3px 10px; border: 1px solid; background: transparent; cursor: pointer;
+  align-self: flex-end; transition: all 0.15s;
+}
+.ov2-tc-respond-btn:hover { background: rgba(255,255,255,0.08); }
+
+/* NPC grid */
+.ov2-npc-section     { padding: 10px 14px; }
+.ov2-npc-grid        { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
+.ov2-npc-card        {
+  border: 1px solid; background: rgba(0,0,0,0.3);
+  display: flex; flex-direction: column; gap: 5px;
+  padding: 0 0 8px;
+  transition: border-color 0.15s;
+}
+.ov2-npc-card:hover  { border-color: rgba(255,255,255,0.2) !important; }
+.ov2-npc-card.recruited { opacity: 0.6; }
+.ov2-npc-card-top    { display: flex; gap: 8px; align-items: center; padding: 8px 10px 6px; }
+.ov2-npc-icon-big    { font-size: 24px; flex-shrink: 0; }
+.ov2-npc-meta        { flex: 1; min-width: 0; }
+.ov2-npc-card-name   { font-family: 'Bangers', cursive; font-size: 13px; letter-spacing: 1px; }
+.ov2-npc-card-title  { font-family: 'Special Elite', cursive; font-size: 9px; color: rgba(255,255,255,0.4); }
+.ov2-npc-disp-badge  { font-family: 'Bangers', cursive; font-size: 8px; letter-spacing: 1px; padding: 2px 5px; border: 1px solid; flex-shrink: 0; }
+.ov2-npc-disp-track  { display: flex; gap: 3px; padding: 0 10px; }
+.ov2-npc-pip         { flex: 1; height: 4px; border-radius: 2px; transition: background 0.3s; }
+.ov2-npc-this-week   { font-family: 'Special Elite', cursive; font-size: 10px; color: rgba(255,255,255,0.45); padding: 0 10px; line-height: 1.4; }
+.ov2-npc-leverage    { font-family: 'Bangers', cursive; font-size: 8px; letter-spacing: 1px; color: #f5e642; padding: 2px 10px; }
+.ov2-npc-btn         {
+  font-family: 'Bangers', cursive; font-size: 9px; letter-spacing: 2px;
+  padding: 4px 10px; border: 1px solid; background: transparent; cursor: pointer;
+  margin: 2px 10px 0; align-self: flex-start; transition: all 0.15s;
+}
+.ov2-npc-btn:hover   { background: rgba(255,255,255,0.07); }
+
+/* ── RIGHT COLUMN ────────────────────────────────────────── */
+.ov2-right           { border-left: 1px solid rgba(255,255,255,0.07); overflow-y: auto; background: #080810; display: flex; flex-direction: column; gap: 0; }
+.ov2-panel           { border-bottom: 1px solid rgba(255,255,255,0.06); }
+.ov2-panel-header    { display: flex; justify-content: space-between; align-items: center;
+                       font-family: 'Bangers', cursive; font-size: 9px; letter-spacing: 3px;
+                       color: rgba(255,255,255,0.3); padding: 8px 12px 5px; }
+.ov2-panel-btn       { font-family: 'Bangers', cursive; font-size: 9px; letter-spacing: 1px; padding: 3px 8px;
+                       border: none; color: #000; cursor: pointer; transition: filter 0.15s; }
+.ov2-panel-btn:hover { filter: brightness(1.2); }
+
+/* Operation slot */
+.ov2-op-panel        { }
+.ov2-op-empty        { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; cursor: pointer; }
+.ov2-op-empty:hover  { background: rgba(255,255,255,0.03); }
+.ov2-op-empty-icon   { font-size: 24px; flex-shrink: 0; }
+.ov2-op-empty-text   { font-family: 'Bangers', cursive; font-size: 14px; letter-spacing: 1px; color: rgba(255,255,255,0.6); }
+.ov2-op-empty-warn   { font-family: 'Special Elite', cursive; font-size: 10px; color: rgba(212,23,26,0.6); margin-top: 3px; line-height: 1.4; }
+.ov2-op-slot         { display: flex; flex-direction: column; gap: 0; }
+.ov2-op-backdrop     { position: relative; height: 70px; overflow: hidden; }
+.ov2-op-backdrop-img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.4) saturate(0.6); }
+.ov2-op-backdrop-vignette { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,8,16,0.6), transparent, rgba(8,8,16,0.6)); }
+.ov2-op-dist-tag     { position: absolute; bottom: 5px; left: 10px; font-family: 'Bangers', cursive; font-size: 9px; letter-spacing: 2px; color: rgba(255,255,255,0.6); }
+.ov2-op-info         { padding: 8px 12px; }
+.ov2-op-name         { font-family: 'Bangers', cursive; font-size: 14px; letter-spacing: 1px; margin-bottom: 3px; }
+.ov2-op-chance       { font-family: 'Bangers', cursive; font-size: 18px; letter-spacing: 1px; margin-bottom: 4px; }
+.ov2-op-team         { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.ov2-op-hench        { font-family: 'Bangers', cursive; font-size: 11px; width: 22px; height: 22px; border: 1px solid; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.ov2-op-reward       { font-family: 'Bangers', cursive; font-size: 11px; letter-spacing: 1px; margin-left: auto; }
+
+/* Hero threat */
+.ov2-hero-row        { display: flex; align-items: center; gap: 8px; padding: 5px 12px; border-bottom: 1px solid rgba(255,255,255,0.04); }
+.ov2-hero-img        { width: 32px; height: 38px; object-fit: cover; object-position: top; border: 1px solid; flex-shrink: 0; }
+.ov2-hero-placeholder{ width: 32px; height: 38px; background: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center; font-family: 'Bangers', cursive; font-size: 18px; color: rgba(255,255,255,0.3); flex-shrink: 0; }
+.ov2-hero-info       { flex: 1; min-width: 0; }
+.ov2-threat-dot      { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+/* Finances */
+.ov2-fin-row         { display: flex; justify-content: space-between; padding: 4px 12px;
+                       font-family: 'Bangers', cursive; font-size: 11px; letter-spacing: 1px;
+                       color: rgba(255,255,255,0.4); border-bottom: 1px solid rgba(255,255,255,0.03); }
+.ov2-fin-total       { display: flex; justify-content: space-between; padding: 8px 12px;
+                       font-family: 'Bangers', cursive; font-size: 14px; letter-spacing: 2px; }
+
+/* ── NPC MODAL ───────────────────────────────────────────── */
+.npc-modal-panel     { background: #0a0a14; border: 1px solid rgba(255,255,255,0.12); width: 480px; max-width: 95vw; max-height: 85vh; overflow-y: auto; }
+.npc-modal-header    { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.npc-modal-icon      { font-size: 28px; flex-shrink: 0; }
+.npc-modal-name      { font-family: 'Bangers', cursive; font-size: 20px; letter-spacing: 2px; }
+.npc-modal-role      { font-family: 'Special Elite', cursive; font-size: 11px; color: rgba(255,255,255,0.4); }
+.npc-modal-close     { margin-left: auto; font-family: 'Bangers', cursive; font-size: 16px; padding: 4px 8px; border: 1px solid rgba(255,255,255,0.2); background: transparent; color: rgba(255,255,255,0.5); cursor: pointer; }
+
+.npc-modal-disp      { display: flex; align-items: center; padding: 12px 16px; gap: 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.npc-disp-step       { display: flex; flex-direction: column; align-items: center; gap: 3px; flex: 1; }
+.npc-ds-dot          { width: 10px; height: 10px; border-radius: 50%; }
+.npc-ds-label        { font-family: 'Bangers', cursive; font-size: 7px; letter-spacing: 1px; text-align: center; }
+.npc-ds-line         { flex: 1; height: 2px; background: rgba(255,255,255,0.1); margin-bottom: 13px; }
+.npc-disp-step.current .npc-ds-dot { box-shadow: 0 0 8px currentColor; transform: scale(1.3); }
+
+.npc-modal-intel     { padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.npc-modal-desc      { font-family: 'Special Elite', cursive; font-size: 12px; color: rgba(255,255,255,0.65); line-height: 1.6; margin-bottom: 8px; }
+.npc-modal-leverage  { padding: 8px 10px; border: 1px solid; background: rgba(0,0,0,0.2); margin-top: 8px; }
+.npc-modal-no-leverage { font-family: 'Special Elite', cursive; font-size: 10px; color: rgba(255,255,255,0.3); font-style: italic; }
+.npc-modal-section   { font-family: 'Bangers', cursive; font-size: 8px; letter-spacing: 3px; color: rgba(255,255,255,0.25); padding: 8px 16px 4px; }
+
+.npc-modal-opts      { display: flex; flex-direction: column; gap: 3px; padding: 4px 12px 12px; }
+.npc-opt-btn         { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border: 1px solid rgba(255,255,255,0.08); cursor: pointer; background: rgba(255,255,255,0.02); transition: all 0.12s; }
+.npc-opt-btn:hover:not(.disabled):not(.unavailable) { background: rgba(255,255,255,0.07); }
+.npc-opt-btn.disabled  { opacity: 0.4; cursor: not-allowed; }
+.npc-opt-btn.unavailable { opacity: 0.25; cursor: not-allowed; }
+.npc-opt-action      { font-family: 'Bangers', cursive; font-size: 13px; letter-spacing: 2px; }
+.npc-opt-desc        { font-family: 'Special Elite', cursive; font-size: 10px; color: rgba(255,255,255,0.5); line-height: 1.4; }
+.npc-opt-cost        { font-family: 'Bangers', cursive; font-size: 12px; }
+.npc-opt-lock        { font-family: 'Bangers', cursive; font-size: 9px; letter-spacing: 1px; }
+.npc-modal-result    { padding: 0 16px 12px; }
+.npc-result-msg      { font-family: 'Special Elite', cursive; font-size: 12px; padding: 8px 10px; border: 1px solid rgba(255,255,255,0.1); }
+.npc-result-msg.success { color: #2adb2a; border-color: rgba(42,219,42,0.3); }
+.npc-result-msg.fail    { color: #d4171a; border-color: rgba(212,23,26,0.3); }
+
+/* ── RESULT SCREEN NPC CARDS ─────────────────────────────── */
+.result-npc-header   { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.result-npc-icon     { font-size: 28px; flex-shrink: 0; }
+.result-npc-identity { flex: 1; }
+.result-npc-name     { font-family: 'Bangers', cursive; font-size: 18px; letter-spacing: 2px; }
+.result-npc-title    { font-family: 'Special Elite', cursive; font-size: 10px; color: rgba(255,255,255,0.4); }
+.result-npc-disp-bar { display: flex; gap: 3px; margin-top: 4px; }
+.result-npc-disp-pip { width: 28px; height: 5px; border-radius: 2px; }
+.result-npc-action-desc { font-family: 'Bangers', cursive; font-size: 9px; letter-spacing: 2px; color: rgba(255,255,255,0.35); border-top: 1px solid rgba(255,255,255,0.07); padding-top: 6px; margin: 6px 0 0; }
+.result-npc-opts     { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
+.result-npc-opt      { display: flex; align-items: flex-start; gap: 8px; padding: 7px 9px; border: 1px solid rgba(255,255,255,0.08); cursor: pointer; background: rgba(255,255,255,0.02); transition: all 0.12s; flex-wrap: wrap; }
+.result-npc-opt:hover:not(.locked) { background: rgba(255,255,255,0.07); }
+.result-npc-opt.locked { opacity: 0.4; cursor: not-allowed; }
+.result-npc-opt-action{ font-family: 'Bangers', cursive; font-size: 12px; letter-spacing: 1px; flex-shrink: 0; }
+.result-npc-opt-desc  { font-family: 'Special Elite', cursive; font-size: 10px; color: rgba(255,255,255,0.5); flex: 1; }
+.result-npc-opt-cost  { font-family: 'Bangers', cursive; font-size: 11px; flex-shrink: 0; }
+.result-npc-opt-lock  { font-family: 'Bangers', cursive; font-size: 9px; color: #ff8c00; width: 100%; }
+.result-npc-result    { margin-top: 6px; }
+.result-npc-feedback  { font-family: 'Special Elite', cursive; font-size: 11px; padding: 6px 8px; border: 1px solid rgba(255,255,255,0.1); }
+.result-npc-feedback.success { color: #2adb2a; }
+.result-npc-feedback.fail    { color: #d4171a; }
+
+/* ── KEYFRAMES ───────────────────────────────────────────── */
+@keyframes warnPulse { 0%,100%{opacity:1} 50%{opacity:0.4} }

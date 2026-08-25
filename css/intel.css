@@ -1,0 +1,192 @@
+/* ── LAYOUT ──────────────────────────────────────────────── */
+.intel-layout  { display:flex; flex-direction:column; flex:1; min-height:0; overflow:hidden; }
+.intel-tabs    { display:flex; gap:0; border-bottom:2px solid rgba(255,255,255,0.08); flex-shrink:0; }
+.intel-tab     { font-family:'Bangers',cursive; font-size:13px; letter-spacing:3px;
+                 padding:10px 24px; cursor:pointer; color:rgba(255,255,255,0.45);
+                 border-bottom:3px solid transparent; margin-bottom:-2px; transition:all 0.15s; }
+.intel-tab:hover  { color:rgba(255,255,255,0.7); }
+.intel-tab.active { color:#fff; border-bottom-color:var(--villain-color,#27a7d4); }
+.intel-content { flex:1; overflow-y:auto; padding:16px; min-height:0; }
+.intel-empty   { padding:40px; text-align:center; color:rgba(255,255,255,0.3);
+                 font-family:'Special Elite',cursive; font-size:14px; }
+
+/* ── HERO GRID ───────────────────────────────────────────── */
+.intel-hero-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:12px; }
+
+.intel-hero-card { display:flex; align-items:center; gap:12px; padding:12px;
+                   border:1px solid; cursor:pointer; transition:border-color 0.15s, background 0.15s; }
+.intel-hero-card:hover { background:rgba(255,255,255,0.03); }
+.intel-hero-card.unknown { opacity:0.6; }
+.intel-hero-card.active  { background:rgba(212,23,26,0.05); }
+
+.intel-hc-portrait-wrap { width:64px; height:64px; border:2px solid; flex-shrink:0;
+                           position:relative; overflow:hidden; }
+.intel-hc-portrait      { width:100%; height:100%; object-fit:cover; object-position:center top; }
+.intel-hc-unknown       { width:100%; height:100%; display:flex; align-items:center; justify-content:center;
+                           font-family:'Bangers',cursive; font-size:28px; color:rgba(255,255,255,0.2); }
+.intel-hc-tier          { position:absolute; bottom:0; right:0; font-family:'Bangers',cursive;
+                           font-size:9px; letter-spacing:1px; padding:1px 5px; color:#000; }
+
+.intel-hc-body          { flex:1; min-width:0; display:flex; flex-direction:column; gap:4px; }
+.intel-hc-name          { font-family:'Bangers',cursive; font-size:16px; letter-spacing:2px; }
+.intel-hc-status        { font-family:'Special Elite',cursive; font-size:10px; letter-spacing:1px; }
+.intel-hc-hint          { font-family:'Special Elite',cursive; font-size:10px; color:rgba(255,255,255,0.3); }
+.intel-hc-compromised   { font-family:'Bangers',cursive; font-size:11px; letter-spacing:2px; }
+
+.intel-hc-progress-wrap { margin-top:4px; }
+.intel-hc-progress-bar  { height:3px; background:rgba(255,255,255,0.08); border-radius:2px; overflow:hidden; }
+.intel-hc-progress-fill { height:100%; border-radius:2px; transition:width 0.4s; }
+.intel-hc-progress-label{ font-family:'Special Elite',cursive; font-size:9px; color:rgba(255,255,255,0.4); margin-top:2px; }
+
+.intel-hc-open-btn { font-family:'Bangers',cursive; font-size:10px; letter-spacing:2px;
+                     padding:5px 10px; border:1px solid rgba(255,255,255,0.15);
+                     background:transparent; color:rgba(255,255,255,0.6); cursor:pointer; flex-shrink:0; }
+.intel-hc-open-btn:hover { border-color:rgba(255,255,255,0.4); color:#fff; }
+
+/* ── DOSSIER ─────────────────────────────────────────────── */
+.intel-dossier      { display:flex; flex-direction:column; gap:14px; max-width:800px; }
+.intel-back-btn     { font-family:'Bangers',cursive; font-size:11px; letter-spacing:2px; padding:6px 14px;
+                      border:1px solid rgba(255,255,255,0.12); background:transparent; color:rgba(255,255,255,0.5);
+                      cursor:pointer; align-self:flex-start; }
+.intel-back-btn:hover { border-color:rgba(255,255,255,0.35); color:#fff; }
+
+.intel-doss-header  { display:flex; gap:20px; align-items:flex-start; padding-bottom:14px; border-bottom:1px solid; }
+.intel-doss-portrait-wrap { width:100px; height:100px; border:2px solid; flex-shrink:0; position:relative; overflow:hidden; }
+.intel-doss-portrait { width:100%; height:100%; object-fit:cover; object-position:center top; }
+.intel-doss-unknown { width:100%; height:100%; display:flex; align-items:center; justify-content:center;
+                      font-family:'Bangers',cursive; font-size:42px; color:rgba(255,255,255,0.15); }
+.intel-doss-compromised-badge { position:absolute; bottom:0; left:0; right:0; text-align:center;
+                                 font-family:'Bangers',cursive; font-size:9px; letter-spacing:2px;
+                                 background:#d4171a; color:#fff; padding:2px; }
+
+.intel-doss-name      { font-family:'Bangers',cursive; font-size:28px; letter-spacing:3px; line-height:1; }
+.intel-doss-tier-label{ font-family:'Bangers',cursive; font-size:11px; letter-spacing:2px; color:rgba(255,255,255,0.4); margin-top:4px; }
+.intel-doss-real-id   { font-family:'Special Elite',cursive; font-size:12px; margin-top:6px; }
+.intel-doss-id-label  { color:rgba(255,255,255,0.4); margin-right:6px; }
+.intel-doss-id-val    { color:#f5e642; }
+.intel-doss-role      { font-family:'Special Elite',cursive; font-size:11px; color:rgba(255,255,255,0.5); }
+.intel-doss-status    { font-family:'Bangers',cursive; font-size:11px; letter-spacing:2px; margin-top:6px; }
+.intel-doss-card-bonus{ font-family:'Special Elite',cursive; font-size:10px; color:#f5e642; margin-top:4px;
+                         border:1px solid #f5e64244; padding:3px 8px; display:inline-block; }
+
+/* ── TIER TRACK ──────────────────────────────────────────── */
+.intel-tier-track   { display:flex; gap:0; }
+.intel-tier-node    { flex:1; text-align:center; padding:8px 4px; border:1px solid rgba(255,255,255,0.1);
+                      border-right:none; position:relative; }
+.intel-tier-node:last-child { border-right:1px solid rgba(255,255,255,0.1); }
+.intel-tier-node.done   { }
+.intel-tier-node.next   { background:rgba(255,255,255,0.04); }
+.intel-tier-node.locked { opacity:0.35; }
+.intel-tier-num   { font-family:'Bangers',cursive; font-size:18px; }
+.intel-tier-name  { font-family:'Bangers',cursive; font-size:8px; letter-spacing:1px; color:rgba(255,255,255,0.5); }
+
+/* ── TIER CONTENT BLOCKS ─────────────────────────────────── */
+.intel-doss-content     { display:flex; flex-direction:column; gap:8px; }
+.intel-doss-tier-block  { border-left:3px solid rgba(255,255,255,0.15); padding:10px 12px;
+                           background:rgba(255,255,255,0.02); }
+.intel-doss-tier-block.redacted { opacity:0.4; }
+.intel-tier-block-label { font-family:'Bangers',cursive; font-size:11px; letter-spacing:2px; margin-bottom:6px; }
+.intel-tier-block-text  { font-family:'Special Elite',cursive; font-size:12px; color:rgba(255,255,255,0.7);
+                           line-height:1.7; }
+.intel-tier-personality { font-family:'Special Elite',cursive; font-size:11px; color:rgba(255,200,0,0.7);
+                           margin-top:6px; padding:4px 8px; border-left:2px solid #f5e64244; }
+
+/* ── REDACTED ────────────────────────────────────────────── */
+.intel-doss-redacted    { display:flex; gap:16px; align-items:flex-start; padding:16px;
+                           background:rgba(0,0,0,0.3); }
+.intel-redact-portrait  { width:64px; height:64px; background:rgba(255,255,255,0.05);
+                           display:flex; align-items:center; justify-content:center;
+                           font-family:'Bangers',cursive; font-size:32px; color:rgba(255,255,255,0.1); flex-shrink:0; }
+.intel-redact-text      { flex:1; display:flex; flex-direction:column; gap:8px; justify-content:center; }
+.intel-redact-bar       { height:10px; background:rgba(255,255,255,0.12); border-radius:1px; }
+.intel-redact-bar.wide  { width:90%; }
+.intel-redact-bar.medium{ width:65%; }
+.intel-redact-note      { font-family:'Special Elite',cursive; font-size:11px; color:rgba(255,255,255,0.35); margin-top:4px; }
+
+/* ── DOSSIER SECTIONS ────────────────────────────────────── */
+.intel-doss-section    { font-family:'Bangers',cursive; font-size:9px; letter-spacing:3px;
+                          color:rgba(255,255,255,0.35); padding-bottom:4px;
+                          border-bottom:1px solid rgba(255,255,255,0.06); }
+.intel-doss-stats      { display:flex; flex-direction:column; gap:5px; }
+.intel-stat-row        { display:flex; align-items:center; gap:8px; }
+.intel-stat-label      { font-family:'Bangers',cursive; font-size:9px; letter-spacing:1px; width:80px; flex-shrink:0; color:rgba(255,255,255,0.45); }
+.intel-stat-track      { flex:0 0 120px; height:5px; background:rgba(255,255,255,0.08); border-radius:2px; overflow:hidden; }
+.intel-stat-fill       { height:100%; border-radius:2px; }
+.intel-stat-val        { font-family:'Bangers',cursive; font-size:14px; }
+
+.intel-patrol-list     { display:flex; gap:6px; flex-wrap:wrap; }
+.intel-patrol-chip     { font-family:'Bangers',cursive; font-size:11px; letter-spacing:1px;
+                          padding:4px 10px; border:1px solid; display:flex; gap:8px; align-items:center; }
+
+.intel-doss-base           { font-family:'Special Elite',cursive; font-size:12px; color:#f5e642; line-height:1.6; }
+.intel-associates          { display:flex; flex-direction:column; gap:4px; }
+.intel-associate-row       { font-family:'Special Elite',cursive; font-size:12px; color:rgba(255,255,255,0.65);
+                              padding:4px 8px; border-left:2px solid rgba(255,255,255,0.1); }
+.intel-doss-investigation  { font-family:'Special Elite',cursive; font-size:12px; color:rgba(255,100,100,0.8); line-height:1.6; }
+.intel-doss-weakness       { font-family:'Special Elite',cursive; font-size:12px; color:rgba(255,255,255,0.7); line-height:1.6; }
+.intel-doss-schedule       { font-family:'Special Elite',cursive; font-size:12px; color:rgba(255,255,255,0.6); line-height:1.6; }
+.intel-doss-exploit        { font-family:'Special Elite',cursive; font-size:12px; color:#f5e642; line-height:1.7;
+                              padding:8px; background:rgba(245,230,66,0.05); border:1px solid rgba(245,230,66,0.15); }
+
+.intel-exploit-btn     { font-family:'Bangers',cursive; font-size:13px; letter-spacing:3px; padding:10px 24px;
+                          border:2px solid; background:transparent; cursor:pointer; align-self:flex-start;
+                          transition:background 0.15s; }
+.intel-exploit-btn:hover { background:rgba(255,255,255,0.08); }
+
+/* ── INVEST PANEL ────────────────────────────────────────── */
+.intel-invest-panel       { border:1px solid; padding:14px; background:rgba(0,0,0,0.3); }
+.intel-invest-title       { font-family:'Bangers',cursive; font-size:14px; letter-spacing:2px; margin-bottom:10px; }
+.intel-invest-progress    { display:flex; align-items:center; gap:8px; margin-bottom:12px; }
+.intel-invest-bar         { flex:1; height:6px; background:rgba(255,255,255,0.08); border-radius:3px; overflow:hidden; }
+.intel-invest-fill        { height:100%; border-radius:3px; transition:width 0.4s; }
+.intel-invest-pct         { font-family:'Bangers',cursive; font-size:14px; min-width:36px; text-align:right; }
+.intel-invest-req         { font-family:'Special Elite',cursive; font-size:11px; color:#ff8c00; padding:8px; }
+.intel-invest-option-label{ font-family:'Bangers',cursive; font-size:9px; letter-spacing:2px;
+                              color:rgba(255,255,255,0.4); margin-bottom:6px; }
+.intel-invest-amounts     { display:flex; gap:6px; flex-wrap:wrap; }
+.intel-invest-amt-btn     { font-family:'Bangers',cursive; font-size:11px; letter-spacing:1px;
+                              padding:7px 12px; border:1px solid rgba(255,255,255,0.15); background:transparent;
+                              cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:2px; }
+.intel-invest-amt-btn:hover { border-color:rgba(255,255,255,0.35); }
+.intel-invest-amt-btn.active{ background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.4); }
+.intel-invest-amt-btn.unaffordable { opacity:0.4; cursor:not-allowed; }
+.intel-amt-val            { font-size:13px; }
+.intel-amt-weeks          { font-size:9px; color:rgba(255,255,255,0.45); }
+
+.intel-invest-hench-assigned { font-family:'Special Elite',cursive; font-size:11px; margin-top:8px;
+                                display:flex; align-items:center; gap:8px; }
+.intel-unassign-btn       { font-family:'Bangers',cursive; font-size:10px; padding:2px 8px;
+                             border:1px solid rgba(255,255,255,0.2); background:transparent;
+                             color:rgba(255,255,255,0.5); cursor:pointer; }
+
+.intel-hench-assign-list  { display:flex; gap:6px; flex-wrap:wrap; }
+.intel-hench-assign-btn   { font-family:'Bangers',cursive; font-size:11px; padding:5px 10px;
+                              border:1px solid; background:transparent; cursor:pointer;
+                              display:flex; gap:6px; align-items:center; }
+.intel-hench-assign-btn:hover { background:rgba(255,255,255,0.05); }
+.intel-hench-cun          { font-size:9px; color:rgba(255,255,255,0.45); }
+
+.intel-stop-btn           { font-family:'Bangers',cursive; font-size:10px; letter-spacing:1px; padding:5px 12px;
+                             border:1px solid rgba(255,100,0,0.3); background:transparent;
+                             color:rgba(255,100,0,0.7); cursor:pointer; margin-top:8px; }
+.intel-stop-btn:hover     { border-color:rgba(255,100,0,0.6); color:#ff8c00; }
+
+/* ── DISTRICTS ───────────────────────────────────────────── */
+.intel-districts-grid  { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:12px; }
+.intel-district-card   { border:1px solid rgba(255,255,255,0.1); overflow:hidden; }
+.intel-dist-scene      { height:100px; background-size:cover; background-position:center; position:relative; }
+.intel-dist-overlay    { position:absolute; inset:0; background:linear-gradient(180deg,transparent,rgba(0,0,0,0.75)); }
+.intel-dist-name       { position:absolute; bottom:6px; left:10px; font-family:'Bangers',cursive;
+                          font-size:16px; letter-spacing:2px; color:#f5e642; text-shadow:1px 1px 0 #000; }
+.intel-dist-hench      { position:absolute; right:6px; bottom:6px; width:32px; height:32px;
+                          object-fit:cover; border:2px solid rgba(255,255,255,0.3); }
+.intel-dist-body       { padding:10px 12px; }
+.intel-dist-desc       { font-family:'Special Elite',cursive; font-size:11px; color:rgba(255,255,255,0.55);
+                          line-height:1.5; margin-bottom:8px; }
+.intel-dist-stats      { display:flex; flex-direction:column; gap:4px; margin-bottom:8px; }
+.intel-dist-stat       { display:flex; align-items:center; gap:6px; }
+.intel-dist-stat-label { font-family:'Bangers',cursive; font-size:8px; letter-spacing:1px;
+                          color:rgba(255,255,255,0.4); width:55px; flex-shrink:0; }
+.intel-dist-bar        { flex:1; height:4px; background:rgba(255,255,255,0.08); border-radius:2px; overflow:hidden; }
+.intel-dist-fill       { height:100%; border-radius:2px; }
+.intel-dist-meta       { display:flex; gap:8px; flex-wrap:wrap; font-family:'Special Elite',cursive; font-size:10px; color:rgba(255,255,255,0.5); }
